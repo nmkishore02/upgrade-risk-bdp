@@ -35,7 +35,7 @@ Then, in each new terminal:
 . .\env.ps1
 ```
 
-On Linux or WSL, run `bash setup.sh` once and `source env.sh` in each new terminal. The project was developed and tested on Windows; the Linux scripts have not been tested.
+On Linux, WSL or macOS, run `bash setup.sh` once and `source env.sh` in each new terminal. The project was developed on Windows; every push is also tested on Linux and macOS by the GitHub workflow.
 
 ## Demo
 

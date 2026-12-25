@@ -27,7 +27,7 @@ powershell -ExecutionPolicy Bypass -File setup.ps1
 python -m pytest -q
 ```
 
-Linux or WSL:
+Linux, WSL or macOS:
 
 ```bash
 bash setup.sh
