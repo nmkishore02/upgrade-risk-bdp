@@ -1,0 +1,126 @@
+{
+  "old": "DEIStablecoin",
+  "new": "DEIStablecoin",
+  "risk": 0.8157,
+  "level": "High",
+  "calibrated": true,
+  "reasons": [
+    {
+      "feature": "made_public",
+      "meaning": "restrictions removed or one-time functions made repeatable",
+      "contribution": 2.273
+    },
+    {
+      "feature": "exposed_state",
+      "meaning": "protected data that anyone can now change",
+      "contribution": 1.336
+    },
+    {
+      "feature": "timelock_days",
+      "meaning": "days of upgrade delay",
+      "contribution": -0.223
+    }
+  ],
+  "permission_changes": [
+    {
+      "kind": "made_public",
+      "severity": "critical",
+      "subject": "burnFrom(address,uint256)",
+      "before": "roles[BURNER_ROLE].hasRole",
+      "after": "anyone",
+      "detail": "Access restriction was removed"
+    },
+    {
+      "kind": "exposed_state",
+      "severity": "high",
+      "subject": "totalSupply",
+      "before": "restricted",
+      "after": "anyone",
+      "detail": "Now writable by anyone through burn(uint256), burnFrom(address,uint256)"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "admin_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "initializer_cannot_run_again",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_break_supply",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_change_code",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_mint",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_covers_balances",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "transfer_conserves_tokens",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "storage_layout_preserved",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    }
+  ],
+  "rules_note": "",
+  "governance": {
+    "kind": "timelock",
+    "threshold": 0,
+    "signers": 0,
+    "delay_seconds": 259200,
+    "path": [
+      "0xFcb8981C9Da9AED8dE846d46b470b8524b69eDFf",
+      "0x22B6fEDF84F17B65d29A5A8D3ADeA8e37B404EC6"
+    ]
+  },
+  "context": {
+    "proxy": "0xDE1E704dae0B4051e80DAbB26ab6ad6c12262DA0",
+    "chain_id": "1",
+    "block": "17118515",
+    "transaction": "0x26ab6f4f57bc98dd75c1171d072bb04fc10ea106a38505a24600dbcf5b2d884f",
+    "label": "known unsafe: DEI: https://rekt.news/deus-dao-r3kt"
+  },
+  "slither_baseline": []
+}

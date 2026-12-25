@@ -1,0 +1,28 @@
+{
+  "calibrated": true,
+  "method": "from_hand_set_weights",
+  "strength": 2000.0,
+  "trained_on": 307,
+  "unsafe": 10,
+  "bias": -2.4658909799372513,
+  "weights": {
+    "made_public": 2.510560899480737,
+    "widened": 1.1736318055024109,
+    "exposed_state": 1.5263142734313535,
+    "public_dangerous": 2.478950700538137,
+    "privileged_dangerous": 0.7649421410593343,
+    "new_privileged": 0.38971230486232544,
+    "rules_broken": 1.8040645625355298,
+    "single_account": 0.7880720490187388,
+    "timelock_days": -0.23757236227408723
+  },
+  "trained_on_incidents": [
+    "0x047d41f2544b7f63a8e991af2068a363d210d6da",
+    "0x42981d0bfbaf196529376ee702f2a9eb9092fcb5",
+    "0x49ad262c49c7aa708cc2df262ed53b64a17dd5ee",
+    "0x64192819ac13ef72bf6b5ae239ac672b43a9af08",
+    "0x977087422c008233615b572fbc3f209ed300063a",
+    "0xbdb515028a6fa6cd1634b5a9651184494abfd336",
+    "0xde1e704dae0b4051e80dabb26ab6ad6c12262da0"
+  ]
+}

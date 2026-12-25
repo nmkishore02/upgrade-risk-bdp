@@ -1,0 +1,136 @@
+{
+  "old": "EFVault",
+  "new": "EFVault",
+  "risk": 0.4777,
+  "level": "Medium",
+  "calibrated": true,
+  "reasons": [
+    {
+      "feature": "rules_broken",
+      "meaning": "rules broken by the upgrade",
+      "contribution": 1.472
+    },
+    {
+      "feature": "new_privileged",
+      "meaning": "new powers for privileged accounts",
+      "contribution": 0.338
+    }
+  ],
+  "permission_changes": [
+    {
+      "kind": "added_initializer",
+      "severity": "low",
+      "subject": "initialize(address,string,string,uint256,address)",
+      "before": "-",
+      "after": "anyone (once)",
+      "detail": "New one-time initializer: run it in the upgrade transaction itself"
+    },
+    {
+      "kind": "added_privileged",
+      "severity": "low",
+      "subject": "setWhitelist(address)",
+      "before": "-",
+      "after": "owner",
+      "detail": "New privileged function"
+    },
+    {
+      "kind": "removed",
+      "severity": "info",
+      "subject": "initialize(address,string,string)",
+      "before": "anyone (once)",
+      "after": "-",
+      "detail": "Function was removed"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "admin_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "initializer_cannot_run_again",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_break_supply",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_change_code",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_mint",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_take_ownership",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_covers_balances",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "transfer_conserves_tokens",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "storage_layout_preserved",
+      "old": "pass",
+      "new": "fail",
+      "detail": "maxDeposit moved from slot 204 to slot 206; paused moved from slot 206 to slot 207",
+      "verdict": "broken by upgrade"
+    }
+  ],
+  "rules_note": "",
+  "governance": {
+    "kind": "multisig",
+    "threshold": 2,
+    "signers": 3,
+    "delay_seconds": 0,
+    "path": [
+      "0xd06eF24EB2dA8B3E5a042Da39eC303dD9162E0A6",
+      "0x66945268093f28c28A2dcE11a1640e06c070df7B"
+    ]
+  },
+  "context": {
+    "proxy": "0xBDB515028A6fA6CD1634B5A9651184494aBfD336",
+    "chain_id": "1",
+    "block": "16696143",
+    "transaction": "0xab86672eb5335264c4c4b75262630ae1fb8dcf2a68aaafe4bb9fc3232b886712",
+    "label": "known unsafe: EFVault: DeFiHackLabs 2023-02/EFVault_exp.sol"
+  },
+  "slither_baseline": []
+}

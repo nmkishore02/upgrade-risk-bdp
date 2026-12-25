@@ -1,0 +1,132 @@
+{
+  "old": "VaultTokenV1",
+  "new": "VaultTokenV2Unsafe",
+  "risk": 0.9993,
+  "level": "High",
+  "calibrated": true,
+  "reasons": [
+    {
+      "feature": "made_public",
+      "meaning": "restrictions removed or one-time functions made repeatable",
+      "contribution": 3.602
+    },
+    {
+      "feature": "rules_broken",
+      "meaning": "rules broken by the upgrade",
+      "contribution": 3.417
+    },
+    {
+      "feature": "exposed_state",
+      "meaning": "protected data that anyone can now change",
+      "contribution": 2.118
+    }
+  ],
+  "permission_changes": [
+    {
+      "kind": "exposed_state",
+      "severity": "critical",
+      "subject": "owner",
+      "before": "restricted",
+      "after": "anyone",
+      "detail": "Now writable by anyone through initialize(address,uint256)"
+    },
+    {
+      "kind": "lost_one_time",
+      "severity": "critical",
+      "subject": "initialize(address,uint256)",
+      "before": "anyone (once)",
+      "after": "anyone",
+      "detail": "Function could run once and is now repeatable"
+    },
+    {
+      "kind": "made_public",
+      "severity": "critical",
+      "subject": "mint(address,uint256)",
+      "before": "owner",
+      "after": "anyone",
+      "detail": "Access restriction was removed"
+    },
+    {
+      "kind": "exposed_state",
+      "severity": "high",
+      "subject": "totalSupply",
+      "before": "restricted",
+      "after": "anyone",
+      "detail": "Now writable by anyone through initialize(address,uint256), mint(address,uint256)"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "admin_unchanged_by_upgrade",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "initializer_cannot_run_again",
+      "old": "pass",
+      "new": "fail",
+      "detail": "initialize(address,uint256) succeeded",
+      "verdict": "broken by upgrade"
+    },
+    {
+      "rule": "outsider_cannot_break_supply",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_change_code",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_mint",
+      "old": "pass",
+      "new": "fail",
+      "detail": "total supply increased",
+      "verdict": "broken by upgrade"
+    },
+    {
+      "rule": "outsider_cannot_take_ownership",
+      "old": "pass",
+      "new": "fail",
+      "detail": "owner changed",
+      "verdict": "broken by upgrade"
+    },
+    {
+      "rule": "supply_covers_balances",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_unchanged_by_upgrade",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "transfer_conserves_tokens",
+      "old": "pass",
+      "new": "fail",
+      "detail": "tokens created",
+      "verdict": "broken by upgrade"
+    },
+    {
+      "rule": "storage_layout_preserved",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    }
+  ],
+  "rules_note": "",
+  "governance": null
+}

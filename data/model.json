@@ -1,0 +1,19 @@
+{
+  "calibrated": true,
+  "method": "from_hand_set_weights",
+  "strength": 200.0,
+  "trained_on": 314,
+  "unsafe": 21,
+  "bias": -1.8986879007019875,
+  "weights": {
+    "made_public": 2.272736827074211,
+    "widened": 1.048770467089221,
+    "exposed_state": 1.3363058867641144,
+    "public_dangerous": 2.199963804061138,
+    "privileged_dangerous": 0.6171934381165477,
+    "new_privileged": 0.33801403156632714,
+    "rules_broken": 1.4715561213054733,
+    "single_account": 0.7586491824453766,
+    "timelock_days": -0.11130865837221345
+  }
+}

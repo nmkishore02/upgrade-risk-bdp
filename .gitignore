@@ -1,0 +1,17 @@
+__pycache__/
+.pytest_cache/
+*.egg-info/
+crytic-export/
+.env
+/report.html
+/report.json
+/report.md
+*.tmp
+*.new
+.venv/
+.tools/
+.cache/
+dist/
+/demo.html
+/demo.json
+/demo.md

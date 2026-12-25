@@ -1,0 +1,100 @@
+{
+  "old": "KelpEarnedPoint",
+  "new": "KelpEarnedPoint",
+  "risk": 0.125,
+  "level": "Low",
+  "calibrated": true,
+  "reasons": [
+    {
+      "feature": "timelock_days",
+      "meaning": "days of upgrade delay",
+      "contribution": -0.385
+    },
+    {
+      "feature": "new_privileged",
+      "meaning": "new powers for privileged accounts",
+      "contribution": 0.338
+    }
+  ],
+  "permission_changes": [
+    {
+      "kind": "added_privileged",
+      "severity": "medium",
+      "subject": "setExemptFromPause(address,bool)",
+      "before": "-",
+      "after": "roles[DEFAULT_ADMIN_ROLE].hasRole",
+      "detail": "New privileged function affecting isExemptFromPause"
+    },
+    {
+      "kind": "narrowed",
+      "severity": "info",
+      "subject": "transfer(address,uint256)",
+      "before": "anyone",
+      "after": "isExemptFromPause",
+      "detail": "Fewer callers are accepted"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "admin_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "initializer_cannot_run_again",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_change_code",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_mint",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "storage_layout_preserved",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    }
+  ],
+  "rules_note": "",
+  "governance": {
+    "kind": "timelock",
+    "threshold": 0,
+    "signers": 0,
+    "delay_seconds": 864000,
+    "path": [
+      "0xb61e0E39b6d4030C36A176f576aaBE44BF59Dc78",
+      "0x49bD9989E31aD35B0A62c20BE86335196A3135B1"
+    ]
+  },
+  "context": {
+    "proxy": "0x8e3a59427b1d87db234dd4ff63b25e4bf94672f4",
+    "chain_id": "1",
+    "block": "20546044",
+    "transaction": "0x076f4031852e4cbd0928f90f5b45c8ca0b8408ee542f4f0f0437fc5a69acde9b",
+    "label": "random sample, assumed safe"
+  },
+  "slither_baseline": []
+}

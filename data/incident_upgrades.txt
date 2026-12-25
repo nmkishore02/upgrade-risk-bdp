@@ -1,0 +1,56 @@
+# incident | chain id | proxy | flawed implementation | upgrade tx (or block:N) | evidence
+# Each row is the upgrade that INTRODUCED the flaw, not simply the last one before the attack.
+# Checked by reading the exploited function in every earlier version of the source:
+#   SafeMoon: 26823719 added mint() behind an inverted whitelist; 26854756 let anyone burn from any
+#             account; 26857448, right before the attack, only corrected the whitelist.
+#   Bedrock:  20280582 added the native mint() at a 1:1 rate; later upgrades kept it.
+#   Floor:    18376076 added extMulticall() with arbitrary targets; later upgrades kept it.
+#   DEI:      burnFrom() lost its role check in these upgrades; on BSC that is 27943182, not 25407584.
+Ronin Bridge|1|0x64192819ac13ef72bf6b5ae239ac672b43a9af08|0xfc274ec92bbb1a1472884558d1b5caac6f8220ee|0x855dd3b1194e3b889f4667b6a0996220e350e034d35d3eab29b4f23bc205767e|https://rekt.news/roninnetwork-rektII
+EFVault|1|0xBDB515028A6fA6CD1634B5A9651184494aBfD336|0x80cb73074a6965f60df59bf8fa3ce398ffa2702c|0xab86672eb5335264c4c4b75262630ae1fb8dcf2a68aaafe4bb9fc3232b886712|DeFiHackLabs 2023-02/EFVault_exp.sol
+PikeFinance|1|0xFC7599cfFea9De127a9f9C748CCb451a34d2F063|0xb30c120eb92c120bf11b358b4b9961e6679b6ae7|0xfeb205066bb64668ea847330ddeb62e2f6b8dcc2b8ae32e4e1d0715ddd62f98d|DeFiHackLabs 2024-04/PikeFinance_exp.sol
+Floor Protocol|1|0x49AD262C49C7aA708Cc2DF262eD53B64A17Dd5EE|0x8ad7892f15e6a3a1c0eecf83c30f414227434540|block:18376076|DeFiHackLabs 2023-12/FloorProtocol_exp.sol
+Bedrock uniBTC|1|0x047D41F2544B7F63A8e991aF2068a363d210d6Da|0x47237218650608082d41b8b707305da2be108e45|block:20280582|DeFiHackLabs 2024-09/Bedrock_DeFi_exp.sol
+Bent Finance|1|0x270B6AFF561284ef380cDD6d8B036f4981049A86|0xb45d6c0897721bb6ffa9451c2c80f99b24b573b9|0xb37ffd779c26d1bf3105719662136af34090050abd962ab59e24d81cc7f63a07|https://www.rekt.news/bent-finance
+OKX DEX|1|0x55b35bf627944396f9950dd6bddadb5218110c76|0x5c4794d9f34fb74903cfafb3cff6e4054b90c167|0x22ebd267d7344780e6d63cf3a76bab57b8f8fa41cf58df1a2e1707d75d8bee89|https://rekt.news/okx-dex-rekt
+DEI|42161|0xDE1E704dae0B4051e80DAbB26ab6ad6c12262DA0|0xbc1b62db243b51dabcd9540473324f36e094ec55|0xbd61af334095eebfe2d03dc5b6fa07b3cfce992c5fc90f405ce25e2c7c8f13e8|DeFiHackLabs 2023-05/DEI_exp.sol
+DEI|1|0xDE1E704dae0B4051e80DAbB26ab6ad6c12262DA0|0x63c28e2ff796e1480eb9ac8c3c55dcb9ae7b3df6|0x26ab6f4f57bc98dd75c1171d072bb04fc10ea106a38505a24600dbcf5b2d884f|https://rekt.news/deus-dao-r3kt
+DEI|56|0xDE1E704dae0B4051e80DAbB26ab6ad6c12262DA0|0x1472b3081d81b792e697aea90accbbc4adc5baf9|block:27943182|https://rekt.news/deus-dao-r3kt
+Ankr|56|0xE85aFCcDaFBE7F2B096f268e31ccE3da8dA2990A|0xd99955B615EF66F9Ee1430B02538a2eA52b14Ce4|0xcbc5ff4a6c9a66274f9bde424777c3dc862ab576e282fbea3c9c2609ca3e282b|https://blog.solidityscan.com/?p=34
+SafeMoon|56|0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5|0x0296201bfdfb410c29ef30bcae1b395537aeeb31|block:26823719|https://rekt.news/safemoon-rekt
+SafeMoon|56|0x42981d0bfbAf196529376EE702F2a9Eb9092fcB5|0x8e7877fe58bc2a979692862df9e84e1bf7ec94ae|block:26854756|https://rekt.news/safemoon-rekt
+Level Finance|56|0x977087422C008233615b572fBC3F209Ed300063a|0x9f00fbd6c095d2c542687ed5afb68d9c3fb2f464|0xe0a8e635f4778f6cc935873d8c17a92979eb9adfa77b249dec1d4a15b3e82909|https://rekt.news/level-finance-rekt
+Thoreum Finance|56|0xCE1b3e5087e8215876aF976032382dd338cF8401|0x79fe086a4c03c5e38ff8074dea9ee0a18dc1af4f|block:24910634|DeFiHackLabs 2023-01/ThoreumFinance_exp.sol
+Meerkat Finance|56|0x639f18c72b6a017bdd209c161d1617c9481a1e4d|0x9d3a4c3acee56dce2392fb75dd274a249aee7d57|0x063970f8625f250101a7da8abf914748cf8eaaaa9458041f1928501accfe5d6c|https://rekt.news/meerkat-finance-bsc-rekt/
+Meerkat Finance|56|0x7e0c621ea9f7afd5b86a50b0942eaee68b04a61c|0xb2603fc47331e3500eaf053bd7a971b57e613d36|0xf19fa4bcff4adaebeddd28c851458ba0f01ffedd52b62df56ace94e7c8842553|https://rekt.news/meerkat-finance-bsc-rekt/
+Radiant|42161|0xF4B1486DD74D07706052A33d31d7c0AAFD0659E1|0xf0c0a1a19886791c2dd6af71307496b1e16aa232|0x7856552db409fe51e17339ab1e0e1ce9c85d68bf0f4de4c110fc4e372ea02fb1|https://rekt.news/radiant-capital-rekt2
+Radiant|56|0xd50Cf00b6e600Dd036Ba8eF475677d816d6c4281|0xf0c0a1a19886791c2dd6af71307496b1e16aa232|0xd97b93f633aee356d992b49193e60a571b8c466bf46aaf072368f975dc11841c|https://rekt.news/radiant-capital-rekt2
+#
+# Second batch, added after commit f79921b. Every exploit in DeFiHackLabs on Ethereum, BNB Chain and Arbitrum was
+# searched for victims that were EIP-1967 proxies and had been upgraded before the attack. An upgrade is listed only
+# if its diff shows that it created the exploited flaw. Labels were fixed before the tool was run on any of these.
+#   Astrid:      withdraw() lost its whitelist check on the restaked token.
+#   Presale:     V4 started pricing sales from the current state of a pool that a flash loan can move.
+#   Aztec:       processRollup() lost its provider check, so anyone could submit the crafted rollup.
+#   zkLink Nova: added claimMessage(), whose transient hash can be reused within one transaction.
+#   BTC20:       V4 added buyWithEthDynamic(), priced from the current state of a pool.
+#   Penpie:      registerPool() moved from the owner to a helper contract that anyone can call.
+#   Schnoodle:   V9 rewrote the allowance check so that small amounts round to nothing.
+#   Qubit:       added depositETH(); deposit() then accepted the ETH placeholder address without any payment.
+#   Gym Network: added depositFromOtherContract(), callable by anyone without paying.
+#   WSM:         V4 started pricing sales from the current state of a pool.
+#   TokenHolder: sell() lost its four whitelist checks on the router, exchange, token and amount.
+# Looked at and left out because the flaw was there from the first version: EGD Finance, MetaPool, Arrakis, bEarn,
+#   GymRouter, GoodDollar, OmniEstate, BlackGold, ValueDefi, ParticleTrade, RuggedArt, MonoX. Previous version has no public source: HPAY, Novo,
+#   TeamFinance, BBT. Cause not attributable to one upgrade: Orion, 0x0DEX, MAP Protocol, Alkemi, Cork, MixedSwapRouter.
+Astrid|1|0xbaa87546cf87b5de1b0b52353a86792d40b8ba70|0x4d5b4b9ccf52bbcfe7b71b3038d8577293779e0c|block:18413660|DeFiHackLabs 2023-10/Astrid_exp.sol
+Presale|1|0x9a15bb3a8fec8d0d810691bafe36f6e5d42360f7|0x2f9e30299797400ab3df18b9a9e8d96a7e070a63|block:21915649|DeFiHackLabs 2025-08/PresaleV5_exp.sol
+Aztec Connect|1|0xff1f2b4adb9df6fc8eafecdcbf96a2b351680455|0x7d657ddcf7e2a5fd118dc8a6ddc3dc308adc2728|block:19619938|DeFiHackLabs 2026-06/AztecConnect_exp.sol
+zkLink Nova|1|0x1ee09a2caa0813a5183f90f5a6d0e4871f4c6002|0x7a0bb4805ecb7fd3c8dabbe4afa0e91cb1761e34|block:19696592|DeFiHackLabs 2026-10/ZkLinkNovaBridge_exp.sol
+BTC20|1|0x1f006f43f57c45ceb3659e543352b4fae4662df7|0xdb0618e0b850cab3f756d030398be22929226d5c|block:17942136|DeFiHackLabs 2023-08/BTC20_exp.sol
+Penpie|1|0x6e799758cee75dae3d84e09d40dc416ecf713652|0xff51c6b493c1e4df4e491865352353eadff0f9f8|block:19988338|DeFiHackLabs 2024-09/Penpiexyzio_exp.sol
+Schnoodle|1|0xd45740ab9ec920bedbd9bab2e863519e59731941|0xdd47f7cbb8b4def3c8eda801bfaac30796688338|block:14982351|DeFiHackLabs 2022-06/Snood_exp.sol
+Qubit|1|0x20e5e35ba29dc3b540a1aee781d0814d5c77bce6|0x0cd79409ed80d8a153a3c729aa1f8b5d44a29282|block:13800731|DeFiHackLabs 2022-01/Qubit_exp.sol
+Gym Network|56|0xa8987285e100a8b557f06a7889f79e0064b359f2|0xfbbe401a76e31d73f7e4302e0b0232d79e5869d9|block:18389587|DeFiHackLabs 2022-06/Gym_2_exp.sol
+WSM|56|0xfb071837728455c581f370704b225ac9eabdfa4a|0x1fe1541a184a29ae557442fb8f8077fcb2d5f241|block:35922568|DeFiHackLabs 2024-04/WSM_exp.sol
+TokenHolder|56|0x616b36265759517af14300ba1dd20762241a3828|0xa74756b48d568ded3ff377f587f9979246955c2b|block:63775236|DeFiHackLabs 2025-10/TokenHolder_exp.sol

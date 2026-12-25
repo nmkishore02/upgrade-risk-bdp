@@ -1,0 +1,12 @@
+slither-analyzer>=0.11
+solc-select>=1.0
+eth-abi
+eth-utils
+requests
+scikit-learn>=1.10
+numpy
+pandas>=2.2
+matplotlib>=3.9
+python-dotenv>=1.0
+pytest>=8
+pytest-xdist>=3.5

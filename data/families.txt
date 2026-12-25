@@ -1,0 +1,2 @@
+# Proxies that run the same vendor code (a token presale contract). They always share a test fold.
+0x9a15bb3a8fec8d0d810691bafe36f6e5d42360f7 0x1f006f43f57c45ceb3659e543352b4fae4662df7 0xfb071837728455c581f370704b225ac9eabdfa4a

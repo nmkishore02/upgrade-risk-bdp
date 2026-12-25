@@ -1,0 +1,98 @@
+{
+  "old": "VaultTokenV1",
+  "new": "VaultTokenV2Safe",
+  "risk": 0.1735,
+  "level": "Low",
+  "calibrated": true,
+  "reasons": [
+    {
+      "feature": "new_privileged",
+      "meaning": "new powers for privileged accounts",
+      "contribution": 0.338
+    }
+  ],
+  "permission_changes": [
+    {
+      "kind": "added_privileged",
+      "severity": "low",
+      "subject": "setCap(uint256)",
+      "before": "-",
+      "after": "owner",
+      "detail": "New privileged function"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "admin_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "initializer_cannot_run_again",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_break_supply",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_change_code",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_mint",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_take_ownership",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_covers_balances",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "supply_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "transfer_conserves_tokens",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "storage_layout_preserved",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    }
+  ],
+  "rules_note": "",
+  "governance": null
+}

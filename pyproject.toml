@@ -1,0 +1,19 @@
+[project]
+name = "bdp"
+version = "0.1.0"
+description = "Behaviour-aware risk assessment for upgradeable smart contracts"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = ["slither-analyzer>=0.11", "eth-abi", "eth-utils", "requests", "scikit-learn>=1.10", "matplotlib", "pandas>=2.2"]
+[project.optional-dependencies]
+dev = ["pytest"]
+[project.scripts]
+bdp = "bdp.cli:main"
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools]
+packages = ["bdp"]
+[tool.setuptools.package-data]
+bdp = ["*.tmpl"]

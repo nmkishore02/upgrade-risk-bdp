@@ -1,0 +1,297 @@
+{
+  "old": "PresaleV3",
+  "new": "PresaleV4",
+  "risk": 0.9956,
+  "level": "High",
+  "calibrated": true,
+  "reasons": [
+    {
+      "feature": "made_public",
+      "meaning": "restrictions removed or one-time functions made repeatable",
+      "contribution": 4.545
+    },
+    {
+      "feature": "exposed_state",
+      "meaning": "protected data that anyone can now change",
+      "contribution": 1.336
+    },
+    {
+      "feature": "single_account",
+      "meaning": "one key controls upgrades",
+      "contribution": 0.759
+    },
+    {
+      "feature": "new_privileged",
+      "meaning": "new powers for privileged accounts",
+      "contribution": 0.676
+    }
+  ],
+  "permission_changes": [
+    {
+      "kind": "made_public",
+      "severity": "critical",
+      "subject": "buyWithEth(uint256,bool)",
+      "before": "isWhitelisted",
+      "after": "anyone",
+      "detail": "Access restriction was removed"
+    },
+    {
+      "kind": "made_public",
+      "severity": "critical",
+      "subject": "buyWithUSDC(uint256,bool)",
+      "before": "isWhitelisted",
+      "after": "anyone",
+      "detail": "Access restriction was removed"
+    },
+    {
+      "kind": "made_public",
+      "severity": "critical",
+      "subject": "buyWithUSDT(uint256,bool)",
+      "before": "isWhitelisted",
+      "after": "anyone",
+      "detail": "Access restriction was removed"
+    },
+    {
+      "kind": "exposed_state",
+      "severity": "high",
+      "subject": "status",
+      "before": "restricted",
+      "after": "anyone",
+      "detail": "Now writable by anyone through buyWithEth(uint256,bool)"
+    },
+    {
+      "kind": "added_privileged",
+      "severity": "low",
+      "subject": "setDynamicSaleState(bool,address)",
+      "before": "-",
+      "after": "owner",
+      "detail": "New privileged function"
+    },
+    {
+      "kind": "added_privileged",
+      "severity": "low",
+      "subject": "setMaxTokensToSell(uint256)",
+      "before": "-",
+      "after": "owner",
+      "detail": "New privileged function"
+    },
+    {
+      "kind": "added_privileged",
+      "severity": "low",
+      "subject": "setPercent(uint256)",
+      "before": "-",
+      "after": "owner",
+      "detail": "New privileged function"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "changeClaimStart(uint256)",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "changeSaleTimes(uint256,uint256)",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "removeFromWhitelist(address[])",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "removeFromWhitelistForWERT(address[])",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "setClaimWhitelistStatus(bool)",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "setStakeingWhitelistStatus(bool)",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "setUSDCInterface(address)",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "startClaim(uint256,uint256,address,address)",
+      "before": "arg.transferFrom and owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "whitelistUsers(address[])",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    },
+    {
+      "kind": "removed",
+      "severity": "low",
+      "subject": "whitelistUsersForWERT(address[])",
+      "before": "owner",
+      "after": "-",
+      "detail": "Function was removed"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "admin_unchanged_by_upgrade",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_change_code",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "outsider_cannot_take_ownership",
+      "old": "not needed",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
+      "rule": "storage_layout_preserved",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    }
+  ],
+  "rules_note": "",
+  "governance": {
+    "kind": "single account",
+    "threshold": 0,
+    "signers": 0,
+    "delay_seconds": 0,
+    "path": [
+      "0x18438F0ED135A9bDd8647f676F209E0dAC42b8cA",
+      "0x26C6b1CD843C8E5Aa1C9958Df95D85424d390928"
+    ]
+  },
+  "context": {
+    "proxy": "0x9a15bb3a8fec8d0d810691bafe36f6e5d42360f7",
+    "chain_id": "1",
+    "block": "21915649",
+    "transaction": "block:21915649",
+    "label": "known unsafe: Presale: DeFiHackLabs 2025-08/PresaleV5_exp.sol"
+  },
+  "slither_baseline": [
+    [
+      "High",
+      "unchecked-transfer",
+      "buyWithETHWert"
+    ],
+    [
+      "High",
+      "unchecked-transfer",
+      "buyWithEth"
+    ],
+    [
+      "High",
+      "unchecked-transfer",
+      "buyWithUSDC"
+    ],
+    [
+      "High",
+      "unchecked-transfer",
+      "buyWithUSDT"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      ""
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      ""
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "buyWithETHWert"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "buyWithETHWert, buyWithEth, buyWithUSDC, buyWithUSDT, calculatePrice, ethBuyHelper"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "buyWithETHWert, buyWithEth, buyWithUSDC, buyWithUSDT, claim, claimAndStake, setStakingManager"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "buyWithUSDC, splitUSDCValue"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "claim"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "claim"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "claim, claimAndStake"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "claimAndStake"
+    ],
+    [
+      "High",
+      "uninitialized-state",
+      "incrementCurrentStep"
+    ],
+    [
+      "Medium",
+      "unused-return",
+      "getV3Price"
+    ]
+  ]
+}
