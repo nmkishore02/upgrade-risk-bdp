@@ -116,7 +116,7 @@ Neither path was used for the published numbers, and neither was tested against 
 
 ## Licence
 
-MIT, see `LICENSE`. To publish the project on GitHub, follow `docs/PUBLISHING.md`.
+MIT, see `LICENSE`. The project is published at https://github.com/nmkishore02/upgrade-risk-bdp.
 
 ## Tests
 

@@ -13,7 +13,7 @@
 | Sample one-page risk reports | `reports/`, `examples/` |
 | Notebook for a laptop or Google Colab | `notebooks/evaluation.ipynb` |
 | Tests (52) | `tests/` |
-| Steps to publish on GitHub | `docs/PUBLISHING.md` |
+| Public repository | https://github.com/nmkishore02/upgrade-risk-bdp |
 
 ## How to run it
 
@@ -45,6 +45,5 @@ python -m pytest -q
 
 ## What is not done
 
-- The project is not yet on GitHub. Publishing needs the owner's account; the steps are in `docs/PUBLISHING.md`.
 - The optional Etherscan and Alchemy paths were not run against the live services. The default path, which needs no keys, produced all published results.
 - The report and slides carry no author name. Add it before submitting.

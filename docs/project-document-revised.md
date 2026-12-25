@@ -38,4 +38,4 @@ The project implements every objective in the document. These passages should be
 
 **Add the measured result:** "On 314 upgrades (21 unsafe, from 18 incidents), the tool detected 10 of 18 incidents with a 26% false alarm rate. A Slither version-difference baseline detected 11 of 18 with 32%. The difference is within the margin of error."
 
-**Open source:** the code carries an MIT licence and is ready to publish. Publishing it to GitHub is the remaining step.
+**Open source:** the code is published under an MIT licence at https://github.com/nmkishore02/upgrade-risk-bdp.
