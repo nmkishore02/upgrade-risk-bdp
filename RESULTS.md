@@ -164,6 +164,12 @@ Scores are from folds where the incident was held out.
 
 ![Scores by label](results/score_distribution.png)
 
+## Experiment after the evaluation: removed safety checks
+
+After the evaluation, one more permission signal was tried: a function anyone can call that loses conditions which could make it revert. It found the exploited flaw in TokenHolder (score 24 to 55) and Aztec Connect (21 to 38), and raised ROC AUC from 0.673 to 0.707. It detected 9 of 18 incidents instead of 10, because zkLink Nova fell just below the alert level, and it is also present in 19 of 294 assumed-safe upgrades.
+
+It was not adopted. The differences are within the margin of error, and the signal was designed after the incidents were known. The code change and its full results are in `experiments/removed-checks/`.
+
 ## Known issues
 
 - 26 ordinary upgrades score above 90. We have not reviewed them, so they may be false alarms or real weaknesses.

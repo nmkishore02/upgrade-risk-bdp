@@ -1,0 +1,228 @@
+diff --git a/bdp/cli.py b/bdp/cli.py
+index 214c25e..d38f7e6 100644
+--- a/bdp/cli.py
++++ b/bdp/cli.py
+@@ -331,8 +331,13 @@ def cmd_train(args):
+     m, rep = model.train(rows)
+     rep["collected"], rep["skipped_with_errors"] = len(every), len(every) - len(rows)
+     rep["skipped_unsafe"] = sum(r["label"] == "1" for r in every if r["error"])
+-    if Path(args.first).exists():
+-        rep["blind_test"] = model.blind_test(json.loads(Path(args.first).read_text(encoding="utf8")), rows)
++    first = json.loads(Path(args.first).read_text(encoding="utf8")) if Path(args.first).exists() else None
++    if first and set(first["weights"]) == set(model.FEATURES):
++        rep["blind_test"] = model.blind_test(first, rows)
++    elif first and Path(args.frozen).exists():
++        # A frozen model is only tested on profiles from the tool version it was frozen with:
++        # signals added after the new incidents were seen would make the test no longer blind.
++        rep["blind_test"] = json.loads(Path(args.frozen).read_text(encoding="utf8"))["blind_test"]
+     model.save(m, args.out)
+     out = Path(args.results)
+     out.mkdir(parents=True, exist_ok=True)
+@@ -484,6 +489,8 @@ def main(argv=None):
+     c.add_argument("--results", default="results")
+     c.add_argument("--incidents", default="data/unsafe.csv", help="names for the per-incident table")
+     c.add_argument("--first", default="data/model_first.json", help="an earlier model, for the blind test")
++    c.add_argument("--frozen", default="results/v1/evaluation.json",
++                   help="evaluation of the tool version the earlier model belongs to; its blind test is kept")
+     c.add_argument("--out", default="data/model.json")
+     c.set_defaults(run=cmd_train)
+     args = ap.parse_args(argv)
+diff --git a/bdp/model.py b/bdp/model.py
+index bb86ebe..59099b5 100644
+--- a/bdp/model.py
++++ b/bdp/model.py
+@@ -14,6 +14,7 @@ FEATURES = {
+     "public_dangerous": "unrestricted functions that gained dangerous operations",
+     "privileged_dangerous": "privileged functions that gained dangerous operations",
+     "new_privileged": "new powers for privileged accounts",
++    "checks_removed": "open functions that lost safety checks",
+     "rules_broken": "rules broken by the upgrade",
+     "single_account": "one key controls upgrades",
+     "timelock_days": "days of upgrade delay",
+@@ -21,7 +22,7 @@ FEATURES = {
+ # Hand-set starting point, used only until a model is trained on labelled upgrades.
+ PRIOR = {"bias": -3.0, "calibrated": False, "weights": {
+     "made_public": 2.5, "widened": 1.2, "exposed_state": 1.5, "public_dangerous": 2.5, "privileged_dangerous": 0.8,
+-    "new_privileged": 0.4, "rules_broken": 1.8, "single_account": 0.8, "timelock_days": -0.3}}
++    "new_privileged": 0.4, "checks_removed": 1.2, "rules_broken": 1.8, "single_account": 0.8, "timelock_days": -0.3}}
+ 
+ 
+ def featurize(changes, rules=(), gov=None) -> dict[str, float]:
+@@ -34,6 +35,7 @@ def featurize(changes, rules=(), gov=None) -> dict[str, float]:
+         "privileged_dangerous": n("gained_dangerous") + sum(
+             c.kind == "added_privileged" and any(d in c.detail for d in DANGEROUS) for c in changes),
+         "new_privileged": n("added_privileged"),
++        "checks_removed": n("checks_removed"),
+         "rules_broken": sum(r.verdict == "broken by upgrade" for r in rules),
+         "single_account": float(bool(gov and gov.kind == "single account")),
+         "timelock_days": gov.delay_seconds / 86400 if gov else 0.0,
+diff --git a/bdp/permissions.py b/bdp/permissions.py
+index b127b25..991ce49 100644
+--- a/bdp/permissions.py
++++ b/bdp/permissions.py
+@@ -4,6 +4,10 @@ For every state-changing entry point we derive its *guard*: a set of clauses tha
+ all hold (AND), where each clause is a set of principals any of which is accepted (OR).
+ An empty guard means anyone can call the function.
+ 
++Besides the guard we record every condition that can make a call revert, as source text.
++A function anyone can call that loses such conditions in an upgrade lost a safety check,
++even when the check was about an argument or the contract's state and not about the caller.
++
+ Known limits: authorisation by signature (ecrecover) is not modelled, and a check that
+ merely skips work instead of reverting is not counted as a guard.
+ """
+@@ -69,6 +73,7 @@ class Entry:
+     one_time: bool = False
+     writes: set = field(default_factory=set)
+     effects: set = field(default_factory=set)
++    checks: set = field(default_factory=set)     # every condition that can make the call revert
+ 
+     @property
+     def public(self) -> bool:
+@@ -90,6 +95,8 @@ class _Walker:
+         self.one_time = False
+         self.need_unset: set = set()   # storage that must still be zero to get through
+         self.resets: set = set()       # storage set back to zero (a lock, not an initializer)
++        self.checks: set = set()
++        self.node = None
+ 
+     # -- values ---------------------------------------------------------------
+     def val(self, v, env) -> Val:
+@@ -165,10 +172,12 @@ class _Walker:
+     def _external(self, ir, env) -> Val:
+         dest = self.val(ir.destination, env).name
+         name = str(ir.function_name)
+-        if name in ("transfer", "transferFrom", "safeTransfer", "safeTransferFrom", "mint"):
++        moves = name in ("transfer", "transferFrom", "safeTransfer", "safeTransferFrom", "mint")
++        if moves:
+             self.effects.add("moves tokens")
+         out = Val(f"{dest}.{name}")
+-        if any(self.val(a, env).is_sender for a in ir.arguments):
++        # a token transfer that succeeds for the caller says nothing about who the caller is
++        if not moves and any(self.val(a, env).is_sender for a in ir.arguments):
+             out.keyed = True
+             out = self._finish(out, ir.lvalue)
+         return out
+@@ -219,6 +228,8 @@ class _Walker:
+         elif isinstance(ir, SolidityCall):
+             n = ir.function.name
+             if n.startswith(("require", "assert")):
++                said = getattr(self.node.expression, "arguments", None)   # absent inside assembly
++                self.check(said[0] if said else ir.arguments[0])
+                 cond = self.val(ir.arguments[0], env)
+                 self.require(cond.if_true, cond.unset_if_true)
+             elif n.startswith(("selfdestruct", "suicide")):
+@@ -246,10 +257,16 @@ class _Walker:
+         if out is not None and not isinstance(lv, StateVariable):
+             env[lv] = out
+ 
++    def check(self, expression, negated=False):
++        """Remember a revert condition by its source text, so two versions can be compared."""
++        text = re.sub(r"\s+", "", str(expression))
++        self.checks.add(("!" if negated else "") + text)
++
+     def require(self, clauses, unset=frozenset()):
+         self.need_unset |= unset
+         for c in clauses or ():
+-            if c != Clause(["tx.origin"]):
++            # a principal read from a contract the caller picked is no restriction at all
++            if c != Clause(["tx.origin"]) and not any(re.match(r"arg\b", p) for p in c):
+                 self.guard.add(c)
+ 
+     # -- functions ----------------------------------------------------------------
+@@ -268,13 +285,16 @@ class _Walker:
+         env = dict(zip(fn.parameters, args))
+         returns: list = []
+         for node in fn.nodes:
++            self.node = node
+             for ir in node.irs:
+                 self.step(ir, env, depth, stack, returns)
+             if node.type == NodeType.IF and node.irs:
+                 cond = self.val(node.irs[-1].value, env) if hasattr(node.irs[-1], "value") else Val()
+                 if node.son_true is not None and self._reverts(node.son_true):
++                    self.check(node.expression, negated=True)
+                     self.require(cond.if_false, cond.unset_if_false)
+                 elif node.son_false is not None and self._reverts(node.son_false):
++                    self.check(node.expression)
+                     self.require(cond.if_true, cond.unset_if_true)
+         if not returns:                                  # named return variables
+             returns = [[self.val(v, env) for v in fn.returns if v.name]]
+@@ -354,7 +374,7 @@ def permission_map(contract) -> dict[str, Entry]:
+         # top-level parameters are chosen by the caller, so their names carry no meaning
+         w.walk(fn, [Val("arg") for _ in fn.parameters], 0, frozenset([fn]))
+         sig = fn.solidity_signature if not (fn.is_fallback or fn.is_receive) else fn.name
+-        out[sig] = Entry(sig, frozenset(w.guard), w.one_time, w.writes, w.effects)
++        out[sig] = Entry(sig, frozenset(w.guard), w.one_time, w.writes, w.effects, w.checks)
+         once[sig] = w.need_unset & w.writes
+         resets |= w.resets
+     # A hand-written initializer needs a flag unset and sets it for good. If anything clears
+@@ -426,6 +446,11 @@ def compare(old: dict[str, Entry], new: dict[str, Entry]) -> list[Change]:
+             add("gained_dangerous_public" if n.public and not n.one_time else "gained_dangerous",
+                 "critical" if n.public and not n.one_time else "medium", sig, o.who(), n.who(),
+                 "Existing function now performs " + ", ".join(gained))
++        lost, new_checks = sorted(o.checks - n.checks), n.checks - o.checks
++        open_before = o.public and not o.one_time    # otherwise the lost check is the lost guard, reported below
++        if open_before and n.public and not n.one_time and (n.writes or n.effects) and len(lost) > len(new_checks):
++            add("checks_removed", "high", sig, f"{len(o.checks)} checks", f"{len(n.checks)} checks",
++                "Anyone can call it and it no longer requires: " + "; ".join(lost[:4]))
+         if o.guard == n.guard:
+             continue
+         looser, tighter = _covers(o.guard, n.guard), _covers(n.guard, o.guard)
+diff --git a/bdp/plots.py b/bdp/plots.py
+index ccbf92d..bc5c3cf 100644
+--- a/bdp/plots.py
++++ b/bdp/plots.py
+@@ -11,6 +11,7 @@ COLUMNS = [("precision", "Precision"), ("recall", "Recall"), ("f1", "F1"), ("fal
+ SHORT = {"made_public": "Restriction removed", "widened": "More callers accepted",
+          "exposed_state": "Protected data exposed", "public_dangerous": "Open dangerous function",
+          "privileged_dangerous": "Privileged dangerous function", "new_privileged": "New privileged function",
++         "checks_removed": "Open function lost checks",
+          "rules_broken": "Rules or storage broken", "single_account": "One key controls upgrades",
+          "timelock_days": "Upgrade delay"}
+ 
+diff --git a/tests/test_permissions.py b/tests/test_permissions.py
+index 2678578..146b8cc 100644
+--- a/tests/test_permissions.py
++++ b/tests/test_permissions.py
+@@ -74,3 +74,41 @@ def test_example_upgrades():
+     assert kinds("VaultTokenV2Unsafe") == {
+         ("made_public", "mint(address,uint256)"), ("lost_one_time", "initialize(address,uint256)"),
+         ("exposed_state", "owner"), ("exposed_state", "totalSupply")}
++
++
++CHECKS = """
++pragma solidity ^0.8.20;
++interface Token { function transferFrom(address a, address b, uint n) external returns (bool); }
++contract %s {
++    address owner; bool open; uint total; mapping(address => bool) listed; mapping(address => uint) bal;
++    function swap(address dex, uint n) external { %s bal[msg.sender] += n; }
++    function pay(Token t, uint n) external { require(t.transferFrom(msg.sender, address(this), n)); %s total += n; }
++    function roll(uint n) external { if (msg.sender != owner) { %s } total = n; }
++    function set(uint n) external { require(msg.sender == owner); %s total = n; }
++    function tidy(uint n) external { %s total = n; }
++    function peek(uint n) external view returns (uint) { %s return total + n; }
++}
++"""
++
++
++def checks(tmp_path, name, *bodies):
++    f = tmp_path / f"{name}.sol"
++    f.write_text(CHECKS % (name, *bodies))
++    return permission_map(load(str(f), name))
++
++
++def test_removed_checks_are_reported(tmp_path):
++    old = checks(tmp_path, "A", "require(listed[dex]); require(n > 0);", "require(listed[address(t)]);",
++                 "if (!open) revert();", "require(n < 9);", "require(n < 9);", "require(n < 9);")
++    new = checks(tmp_path, "B", "require(n > 0);", "", "", "", "require(n < 10);", "")
++    found = {c.subject: c for c in compare(old, new) if c.kind == "checks_removed"}
++    # an argument check, a check behind a token payment, and a check inside a branch on the caller
++    assert set(found) == {"swap(address,uint256)", "pay(address,uint256)", "roll(uint256)"}
++    assert "listed[dex]" in found["swap(address,uint256)"].detail
++    # not reported: a privileged function, a check that was only rewritten, a view function
++    assert not [c for c in compare(old, old) if c.kind == "checks_removed"]
++
++
++def test_paying_tokens_or_asking_a_chosen_contract_is_no_restriction(tmp_path):
++    m = checks(tmp_path, "C", "", "", "", "", "", "")
++    assert m["pay(address,uint256)"].public

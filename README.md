@@ -110,6 +110,8 @@ Put the keys in a `.env` file (copy `.env.example`); it is never committed. Both
 - `docs/Presentation.pptx`: ten slides with speaker notes.
 - `docs/Project-Document-Corrected.docx`: the project document with its wording updated to match what was built; `docs/project-document-revised.md` lists each change.
 
+`experiments/removed-checks/` records a further signal that was tried after the evaluation and not adopted, with its code change and results.
+
 ## Related tools
 
 `slither-check-upgradeability` compares two versions for storage and initializer problems. Diffusc (archived) fuzzes two versions against each other on a fork. Neither reports permission changes or who controls the upgrade.
