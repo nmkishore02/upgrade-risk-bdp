@@ -12,7 +12,7 @@
 | Labelled dataset | `data/` |
 | Sample one-page risk reports | `reports/`, `examples/` |
 | Notebook for a laptop or Google Colab | `notebooks/evaluation.ipynb` |
-| Tests (53) | `tests/` |
+| Tests (56) | `tests/` |
 | Public repository | https://github.com/nmkishore02/upgrade-risk-bdp |
 
 ## How to run it
@@ -45,5 +45,6 @@ python -m pytest -q
 
 ## What is not done
 
-- The optional Etherscan and Alchemy paths were not run against the live services. The default path, which needs no keys, produced all published results.
+- The free Etherscan plan does not serve BNB Chain, so the 12 upgrades there were not confirmed against Etherscan and their tokens get the weaker supply rule.
+- The notebook has not been run on Google Colab itself.
 - The report and slides carry no author name. Add it before submitting.

@@ -77,6 +77,7 @@ def test_check_on_fork(chain, tmp_path, monkeypatch):
 
     from bdp import holders
     assert holders.find(31337, proxy, block, url) == [owner.lower()]
+    assert holders.everyone(31337, proxy, block, url) is None      # this token emits no Transfer events
     monkeypatch.setenv("BDP_RPC_URL", url)
     out = tmp_path / "r.html"
     cli.main(["check", str(EXAMPLES / f"{name}.sol:{name}"),

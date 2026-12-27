@@ -47,6 +47,7 @@ Five-fold cross-validation, repeated ten times. All upgrades of a proxy stay in 
 | System | Precision | Recall | F1 | False positive rate | Incidents detected | ROC AUC | Average precision |
 |---|---|---|---|---|---|---|---|
 | Framework, learned from scratch (planned) | 0.079 | 0.238 | 0.119 | 0.198 | 5 of 18 | 0.449 | 0.074 |
+| Framework, learned from data with signal directions fixed (added later) | 0.095 | 0.286 | 0.143 | 0.195 | 6 of 18 | 0.566 | 0.102 |
 | Framework, learned from expert weights (added later) | 0.115 | 0.476 | 0.185 | 0.263 | 10 of 18 | 0.673 | 0.197 |
 | Framework, expert weights only | 0.143 | 0.429 | 0.214 | 0.184 | 7 of 18 | 0.731 | 0.160 |
 | Slither version difference (baseline) | 0.105 | 0.524 | 0.175 | 0.321 | 11 of 18 | 0.625 | 0.123 |
@@ -56,6 +57,7 @@ Five-fold cross-validation, repeated ten times. All upgrades of a proxy stay in 
 | System | ROC AUC | AUC gain over the baseline |
 |---|---|---|
 | Learned from scratch | 0.29 to 0.60 | -0.33 to -0.05 |
+| Learned from data, signal directions fixed | 0.40 to 0.71 | -0.23 to +0.09 |
 | Learned from expert weights | 0.53 to 0.79 | -0.07 to +0.17 |
 | Expert weights only | 0.60 to 0.83 | -0.02 to +0.25 |
 
@@ -64,9 +66,22 @@ Ten of 18 incidents means a detection rate anywhere from 34% to 75%.
 ![ROC](results/roc_curve.png)
 ![Precision and recall](results/pr_curve.png)
 
+## Ethereum only
+
+The project document's scope is Ethereum. These are the same out-of-fold scores, counted on Ethereum upgrades only (13 unsafe, 293 assumed safe).
+
+| System | Precision | Recall | F1 | False positive rate | Incidents detected | ROC AUC |
+|---|---|---|---|---|---|---|
+| Framework, learned from scratch (planned) | 0.065 | 0.308 | 0.107 | 0.198 | 4 of 13 | 0.444 |
+| Framework, learned from data with signal directions fixed | 0.066 | 0.308 | 0.108 | 0.195 | 4 of 13 | 0.594 |
+| Framework, learned from expert weights (released) | 0.083 | 0.538 | 0.144 | 0.263 | 7 of 13 | 0.685 |
+| Framework, expert weights only | 0.100 | 0.462 | 0.164 | 0.184 | 6 of 13 | 0.743 |
+| Slither version difference (baseline) | 0.078 | 0.615 | 0.139 | 0.321 | 8 of 13 | 0.680 |
+
 ## How to read these numbers
 
 - **Learned from scratch** is the method in the original plan. It fails because the incidents have little in common: no single signal appears in more than 13 of the 21 unsafe upgrades, and that one (a new privileged function) appears in half of the safe upgrades too.
+- **Learned from data with signal directions fixed** was added later as a second attempt to learn from the data alone. The model is told only that a timelock may lower the score and every other signal may raise it. It is better than the first attempt (AUC 0.57 against 0.45) and still below the baseline.
 - **Learned from expert weights** was added after seeing that failure. The data now moves the weights a little: validation chose a medium pull towards the expert weights in 29 of 50 folds. This is the released model (`data/model.json`).
 - **Expert weights** were never fitted to labels, but some checks were corrected while the first 7 incidents were being studied. The blind test is free of that problem.
 - **The score is not a calibrated probability.**
@@ -92,7 +107,7 @@ Permission changes carry the signal: without them nothing is detected. Rule chec
 
 ## Rule checks on the dataset
 
-Every rule in the plan ran on real chain state before and after each upgrade. For the 83 upgrades of token contracts, holders were found automatically and the supply rules were included.
+Every rule in the plan ran on real chain state before and after each upgrade. For the 86 upgrades of token contracts, holders were found automatically and the supply rules were included.
 
 | Rule | Broken by an upgrade |
 |---|---|
@@ -100,10 +115,20 @@ Every rule in the plan ran on real chain state before and after each upgrade. Fo
 | Initializer cannot run again | 5 |
 | Total supply unchanged by the upgrade | 2 |
 | Admin and owner unchanged by the upgrade | 1 (unsafe: Ronin) |
+| Total supply equals the sum of all balances | 0 |
 | Total supply covers all known balances | 0 |
 | Outsider cannot mint, take ownership, change the code or break the supply | 0 |
 
-"Total supply equals the sum of balances" cannot be tested exactly, because a contract does not list its holders. The rule tests what can be observed: the balances of up to 20 known holders may never add up to more than the total supply.
+**Total supply equals the sum of all balances** needs every holder. The tool reads the token's whole Transfer history from Etherscan, lists every account that ever received tokens, and adds up their balances on the forked chain.
+
+- It ran on 44 of the 86 token upgrades. No upgrade broke it.
+- On 3 tokens the sum already differed from the supply before the upgrade, so the upgrade is not blamed.
+- The other 42 tokens have more than 3,000 addresses in their history, more than 250 holders, or are on BNB Chain, which the free Etherscan plan does not serve. They get the weaker rule: known balances never exceed the supply.
+
+## Checks against Etherscan and Alchemy
+
+- **Etherscan.** `python -m bdp crosscheck` looks up each proxy's upgrade history on Etherscan. All 328 dataset upgrades on Ethereum and Arbitrum are in it, with the same block and implementation (`data/etherscan_check.csv`). The 12 upgrades on BNB Chain could not be checked with a free key.
+- **Alchemy.** Ten dataset upgrades were tested again through an Alchemy archive node and gave the same rule verdicts as the public nodes. Two live reports through Alchemy gave the same scores (DEI 82, Kelp 13). The key covered Ethereum only; other chains used the public nodes.
 
 ## Incidents one by one
 

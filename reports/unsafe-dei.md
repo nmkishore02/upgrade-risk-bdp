@@ -31,6 +31,7 @@ Proxy `0xDE1E704dae0B4051e80DAbB26ab6ad6c12262DA0`, chain 1, block 17118515. Dat
 | No call sequence by an outsider changes the implementation or proxy admin | holds |  |
 | No call sequence by an outsider raises total supply | holds |  |
 | Total supply is at least the sum of all known balances | holds |  |
+| Total supply equals the sum of all balances | holds |  |
 | Total supply and the holder's balance stay the same through the upgrade | holds |  |
 | A transfer (including to oneself) neither creates nor destroys tokens | holds |  |
 | Every existing state variable keeps its storage slot and type | holds |  |

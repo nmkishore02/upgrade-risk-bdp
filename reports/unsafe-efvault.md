@@ -32,6 +32,7 @@ Proxy `0xBDB515028A6fA6CD1634B5A9651184494aBfD336`, chain 1, block 16696143. Dat
 | No call sequence by an outsider raises total supply | holds |  |
 | No call sequence by an outsider changes the owner | holds |  |
 | Total supply is at least the sum of all known balances | holds |  |
+| Total supply equals the sum of all balances | holds |  |
 | Total supply and the holder's balance stay the same through the upgrade | holds |  |
 | A transfer (including to oneself) neither creates nor destroys tokens | holds |  |
 | Every existing state variable keeps its storage slot and type | broken by upgrade | maxDeposit moved from slot 204 to slot 206; paused moved from slot 206 to slot 207 |

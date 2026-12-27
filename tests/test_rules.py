@@ -10,12 +10,12 @@ OWNER = "0x1111111111111111111111111111111111111111"
 def check(new):
     v = [version_from_contract(load(str(EXAMPLES / f"{n}.sol"), n)) for n in ("VaultTokenV1", new)]
     init = calldata("initialize(address,uint256)", [OWNER, 10**24])
-    return {r.rule: r for r in run(generate(*v, init_data=init, holder=OWNER), runs=32, depth=16)}
+    return {r.rule: r for r in run(generate(*v, init_data=init, holder=OWNER, complete=True), runs=32, depth=16)}
 
 
 def test_safe_upgrade_keeps_every_rule():
     res = check("VaultTokenV2Safe")
-    assert len(res) == 9
+    assert len(res) == 10 and res["supply_equals_balances"].verdict == "holds"
     assert {r.verdict for r in res.values()} == {"holds"}
 
 
@@ -37,6 +37,21 @@ def test_balances_above_supply_are_found(tmp_path):
     res = {r.rule: r.verdict for r in run(generate(old, new, init_data=init, holders=[OWNER]), runs=32, depth=8)}
     assert res["outsider_cannot_break_supply"] == "broken by upgrade"
     assert res["supply_covers_balances"] == res["outsider_cannot_mint"] == "holds"
+
+
+def test_supply_that_does_not_equal_balances_is_found(tmp_path):
+    """The new version's initializer step raises the supply without giving the tokens to anyone."""
+    src = (EXAMPLES / "VaultTokenV2Safe.sol").read_text(encoding="utf8").replace("VaultTokenV2Safe", "Padded")
+    padded = src.replace("function setCap(uint256 c) external onlyOwner { cap = c; }",
+                         "function setCap(uint256 c) external onlyOwner { cap = c; totalSupply += c; }")
+    assert padded != src
+    (tmp_path / "Padded.sol").write_text(padded, encoding="utf8")
+    old = version_from_contract(load(str(EXAMPLES / "VaultTokenV1.sol"), "VaultTokenV1"))
+    new = version_from_contract(load(str(tmp_path / "Padded.sol"), "Padded"))
+    text = generate(old, new, init_data=calldata("initialize(address,uint256)", [OWNER, 10**24]), holders=[OWNER],
+                    complete=True, upgrade_data=calldata("setCap(uint256)", [5]), upgrader=OWNER)
+    res = {r.rule: r.verdict for r in run(text, runs=8, depth=8)}
+    assert res["supply_equals_balances"] == "broken by upgrade" and res["supply_covers_balances"] == "holds"
 
 
 def test_network_failure_is_not_a_broken_rule():

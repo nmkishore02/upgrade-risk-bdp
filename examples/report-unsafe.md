@@ -32,6 +32,7 @@ The score ranks upgrades by risk; it is not the probability of an attack. Its we
 | No call sequence by an outsider raises total supply | broken by upgrade | total supply increased |
 | No call sequence by an outsider changes the owner | broken by upgrade | owner changed |
 | Total supply is at least the sum of all known balances | holds |  |
+| Total supply equals the sum of all balances | holds |  |
 | Total supply and the holder's balance stay the same through the upgrade | holds |  |
 | A transfer (including to oneself) neither creates nor destroys tokens | broken by upgrade | tokens created |
 | Every existing state variable keeps its storage slot and type | holds |  |

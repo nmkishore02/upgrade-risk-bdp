@@ -35,6 +35,26 @@ class Etherscan:
             time.sleep(2 ** attempt)
         raise RuntimeError(f"Etherscan: {body.get('message')}: {body.get('result')}")
 
+    def logs(self, address: str, topic0: str, upto: int | str = "latest", most: int = 200_000):
+        """Every event of one kind from a contract, oldest first. Raises if there are more than `most`."""
+        start, seen, count = 0, set(), 0
+        while True:
+            page = self.get(module="logs", action="getLogs", address=address, topic0=topic0,
+                            fromBlock=start, toBlock=upto, page=1, offset=1000)
+            fresh = [x for x in page if (x["transactionHash"], x["logIndex"]) not in seen]
+            for x in fresh:
+                seen.add((x["transactionHash"], x["logIndex"]))
+                yield x
+            count += len(fresh)
+            if count > most:
+                raise RuntimeError("Etherscan: too many events")
+            if len(page) < 1000:
+                return
+            last = int(page[-1]["blockNumber"], 16)
+            if last == start and not fresh:
+                raise RuntimeError("Etherscan: more than 1000 events in one block")
+            start = last                           # that block may hold more; repeats are skipped
+
     def upgrades(self, proxy: str) -> list[dict]:
         out, page = [], 1
         while True:

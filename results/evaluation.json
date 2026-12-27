@@ -141,6 +141,142 @@
    0.17
   ]
  },
+ "signed_from_data": {
+  "precision": 0.09523809523809523,
+  "recall": 0.2857142857142857,
+  "f1": 0.14285714285714285,
+  "false_alarm_rate": 0.1945392491467577,
+  "false_alarm_95ci": [
+   0.153,
+   0.244
+  ],
+  "true_positives": 6,
+  "false_positives": 57,
+  "unsafe": 21,
+  "safe": 293,
+  "incidents_detected": "6 of 18",
+  "incidents_95ci": [
+   0.163,
+   0.563
+  ],
+  "roc_auc": 0.566,
+  "average_precision": 0.102,
+  "auc_95ci": [
+   0.398,
+   0.71
+  ],
+  "auc_gain_over_baseline_95ci": [
+   -0.226,
+   0.091
+  ]
+ },
+ "ethereum_only": {
+  "model": {
+   "precision": 0.06451612903225806,
+   "recall": 0.3076923076923077,
+   "f1": 0.10666666666666667,
+   "false_alarm_rate": 0.19795221843003413,
+   "false_alarm_95ci": [
+    0.156,
+    0.247
+   ],
+   "true_positives": 4,
+   "false_positives": 58,
+   "unsafe": 13,
+   "safe": 293,
+   "incidents_detected": "4 of 13",
+   "incidents_95ci": [
+    0.127,
+    0.576
+   ],
+   "roc_auc": 0.444,
+   "average_precision": 0.06
+  },
+  "signed_from_data": {
+   "precision": 0.06557377049180328,
+   "recall": 0.3076923076923077,
+   "f1": 0.10810810810810811,
+   "false_alarm_rate": 0.1945392491467577,
+   "false_alarm_95ci": [
+    0.153,
+    0.244
+   ],
+   "true_positives": 4,
+   "false_positives": 57,
+   "unsafe": 13,
+   "safe": 293,
+   "incidents_detected": "4 of 13",
+   "incidents_95ci": [
+    0.127,
+    0.576
+   ],
+   "roc_auc": 0.594,
+   "average_precision": 0.089
+  },
+  "from_hand_set_weights": {
+   "precision": 0.08333333333333333,
+   "recall": 0.5384615384615384,
+   "f1": 0.14432989690721648,
+   "false_alarm_rate": 0.2627986348122867,
+   "false_alarm_95ci": [
+    0.216,
+    0.316
+   ],
+   "true_positives": 7,
+   "false_positives": 77,
+   "unsafe": 13,
+   "safe": 293,
+   "incidents_detected": "7 of 13",
+   "incidents_95ci": [
+    0.291,
+    0.768
+   ],
+   "roc_auc": 0.685,
+   "average_precision": 0.218
+  },
+  "hand_set_weights": {
+   "precision": 0.1,
+   "recall": 0.46153846153846156,
+   "f1": 0.1643835616438356,
+   "false_alarm_rate": 0.18430034129692832,
+   "false_alarm_95ci": [
+    0.144,
+    0.233
+   ],
+   "true_positives": 6,
+   "false_positives": 54,
+   "unsafe": 13,
+   "safe": 293,
+   "incidents_detected": "6 of 13",
+   "incidents_95ci": [
+    0.232,
+    0.709
+   ],
+   "roc_auc": 0.743,
+   "average_precision": 0.144
+  },
+  "slither_baseline": {
+   "precision": 0.0784313725490196,
+   "recall": 0.6153846153846154,
+   "f1": 0.1391304347826087,
+   "false_alarm_rate": 0.32081911262798635,
+   "false_alarm_95ci": [
+    0.27,
+    0.376
+   ],
+   "true_positives": 8,
+   "false_positives": 94,
+   "unsafe": 13,
+   "safe": 293,
+   "incidents_detected": "8 of 13",
+   "incidents_95ci": [
+    0.355,
+    0.823
+   ],
+   "roc_auc": 0.68,
+   "average_precision": 0.116
+  }
+ },
  "without": {
   "rules": {
    "recall": 0.23809523809523808,
@@ -183,6 +319,7 @@
    "score": 0.3309,
    "from_hand_set": 0.2504,
    "hand_set": 0.0998,
+   "signed": 0.4055,
    "baseline": 1.0
   },
   {
@@ -192,6 +329,7 @@
    "score": 0.3309,
    "from_hand_set": 0.2504,
    "hand_set": 0.0998,
+   "signed": 0.4055,
    "baseline": 0.0
   },
   {
@@ -201,6 +339,7 @@
    "score": 0.429,
    "from_hand_set": 0.3517,
    "hand_set": 0.1728,
+   "signed": 0.4428,
    "baseline": 0.0
   },
   {
@@ -210,6 +349,7 @@
    "score": 0.4103,
    "from_hand_set": 0.3191,
    "hand_set": 0.1419,
+   "signed": 0.4328,
    "baseline": 0.0
   },
   {
@@ -219,6 +359,7 @@
    "score": 0.3218,
    "from_hand_set": 0.2333,
    "hand_set": 0.0998,
+   "signed": 0.3824,
    "baseline": 0.0
   },
   {
@@ -228,6 +369,7 @@
    "score": 0.6256,
    "from_hand_set": 0.9543,
    "hand_set": 0.9724,
+   "signed": 0.5674,
    "baseline": 2.0
   },
   {
@@ -237,6 +379,7 @@
    "score": 0.3218,
    "from_hand_set": 0.2333,
    "hand_set": 0.0998,
+   "signed": 0.3824,
    "baseline": 0.0
   },
   {
@@ -246,6 +389,7 @@
    "score": 0.3184,
    "from_hand_set": 0.2272,
    "hand_set": 0.0998,
+   "signed": 0.3962,
    "baseline": 0.0
   },
   {
@@ -255,6 +399,7 @@
    "score": 0.7338,
    "from_hand_set": 0.8036,
    "hand_set": 0.7284,
+   "signed": 0.6143,
    "baseline": 2.0
   },
   {
@@ -264,6 +409,7 @@
    "score": 0.2886,
    "from_hand_set": 0.1378,
    "hand_set": 0.0474,
+   "signed": 0.3629,
    "baseline": 0.0
   },
   {
@@ -273,6 +419,7 @@
    "score": 0.327,
    "from_hand_set": 0.2426,
    "hand_set": 0.0998,
+   "signed": 0.3976,
    "baseline": 0.0
   },
   {
@@ -282,6 +429,7 @@
    "score": 0.3366,
    "from_hand_set": 0.2025,
    "hand_set": 0.0691,
+   "signed": 0.4176,
    "baseline": 1.0
   },
   {
@@ -291,6 +439,7 @@
    "score": 0.3116,
    "from_hand_set": 0.2169,
    "hand_set": 0.0998,
+   "signed": 0.3841,
    "baseline": 0.0
   },
   {
@@ -300,6 +449,7 @@
    "score": 0.8194,
    "from_hand_set": 0.1939,
    "hand_set": 0.0256,
+   "signed": 0.3999,
    "baseline": 0.0
   },
   {
@@ -309,6 +459,7 @@
    "score": 0.5637,
    "from_hand_set": 0.7391,
    "hand_set": 0.5744,
+   "signed": 0.5231,
    "baseline": 2.0
   },
   {
@@ -318,6 +469,7 @@
    "score": 0.3282,
    "from_hand_set": 0.2391,
    "hand_set": 0.0998,
+   "signed": 0.3953,
    "baseline": 0.0
   },
   {
@@ -327,6 +479,7 @@
    "score": 0.4116,
    "from_hand_set": 0.3349,
    "hand_set": 0.1419,
+   "signed": 0.4387,
    "baseline": 0.0
   },
   {
@@ -336,6 +489,7 @@
    "score": 0.4828,
    "from_hand_set": 0.4084,
    "hand_set": 0.1978,
+   "signed": 0.461,
    "baseline": 0.0
   },
   {
@@ -345,6 +499,7 @@
    "score": 0.3423,
    "from_hand_set": 0.2523,
    "hand_set": 0.0998,
+   "signed": 0.4054,
    "baseline": 1.0
   },
   {
@@ -354,6 +509,7 @@
    "score": 0.7009,
    "from_hand_set": 0.1401,
    "hand_set": 0.0198,
+   "signed": 0.371,
    "baseline": 0.0
   },
   {
@@ -363,6 +519,7 @@
    "score": 0.3291,
    "from_hand_set": 0.2487,
    "hand_set": 0.0998,
+   "signed": 0.3967,
    "baseline": 0.0
   },
   {
@@ -372,6 +529,7 @@
    "score": 0.8633,
    "from_hand_set": 0.9831,
    "hand_set": 0.975,
+   "signed": 0.7422,
    "baseline": 2.0
   },
   {
@@ -381,6 +539,7 @@
    "score": 0.3337,
    "from_hand_set": 0.2623,
    "hand_set": 0.0998,
+   "signed": 0.3919,
    "baseline": 0.0
   },
   {
@@ -390,6 +549,7 @@
    "score": 0.235,
    "from_hand_set": 0.1444,
    "hand_set": 0.0474,
+   "signed": 0.3791,
    "baseline": 0.0
   },
   {
@@ -399,6 +559,7 @@
    "score": 0.3796,
    "from_hand_set": 0.3048,
    "hand_set": 0.1419,
+   "signed": 0.4221,
    "baseline": 16.0
   },
   {
@@ -408,6 +569,7 @@
    "score": 0.4373,
    "from_hand_set": 0.5615,
    "hand_set": 0.4013,
+   "signed": 0.4623,
    "baseline": 0.0
   },
   {
@@ -417,6 +579,7 @@
    "score": 0.4814,
    "from_hand_set": 0.4504,
    "hand_set": 0.2689,
+   "signed": 0.4886,
    "baseline": 1.0
   },
   {
@@ -426,6 +589,7 @@
    "score": 0.4868,
    "from_hand_set": 0.7994,
    "hand_set": 0.7114,
+   "signed": 0.4623,
    "baseline": 0.0
   },
   {
@@ -435,6 +599,7 @@
    "score": 0.9176,
    "from_hand_set": 0.972,
    "hand_set": 0.956,
+   "signed": 0.8037,
    "baseline": 1.0
   },
   {
@@ -444,6 +609,7 @@
    "score": 0.6845,
    "from_hand_set": 0.9346,
    "hand_set": 0.9114,
+   "signed": 0.57,
    "baseline": 13.0
   },
   {
@@ -453,6 +619,7 @@
    "score": 0.2576,
    "from_hand_set": 0.1385,
    "hand_set": 0.0474,
+   "signed": 0.3733,
    "baseline": 0.0
   },
   {
@@ -462,6 +629,7 @@
    "score": 0.3127,
    "from_hand_set": 0.2231,
    "hand_set": 0.0998,
+   "signed": 0.3923,
    "baseline": 0.0
   },
   {
@@ -471,6 +639,7 @@
    "score": 0.2735,
    "from_hand_set": 0.1528,
    "hand_set": 0.0474,
+   "signed": 0.3933,
    "baseline": 0.0
   },
   {
@@ -480,6 +649,7 @@
    "score": 0.3127,
    "from_hand_set": 0.2231,
    "hand_set": 0.0998,
+   "signed": 0.3923,
    "baseline": 0.0
   },
   {
@@ -489,6 +659,7 @@
    "score": 0.3962,
    "from_hand_set": 0.2881,
    "hand_set": 0.1419,
+   "signed": 0.4203,
    "baseline": 0.0
   },
   {
@@ -498,6 +669,7 @@
    "score": 0.8862,
    "from_hand_set": 0.9683,
    "hand_set": 0.956,
+   "signed": 0.7888,
    "baseline": 1.0
   },
   {
@@ -507,6 +679,7 @@
    "score": 0.5311,
    "from_hand_set": 0.6472,
    "hand_set": 0.4822,
+   "signed": 0.5082,
    "baseline": 4.0
   },
   {
@@ -516,6 +689,7 @@
    "score": 0.3372,
    "from_hand_set": 0.2734,
    "hand_set": 0.0998,
+   "signed": 0.4063,
    "baseline": 0.0
   },
   {
@@ -525,6 +699,7 @@
    "score": 0.5167,
    "from_hand_set": 0.6125,
    "hand_set": 0.467,
+   "signed": 0.4985,
    "baseline": 1.0
   },
   {
@@ -534,6 +709,7 @@
    "score": 0.5201,
    "from_hand_set": 0.6145,
    "hand_set": 0.4822,
+   "signed": 0.5369,
    "baseline": 4.0
   },
   {
@@ -543,6 +719,7 @@
    "score": 0.3449,
    "from_hand_set": 0.2799,
    "hand_set": 0.0998,
+   "signed": 0.4096,
    "baseline": 0.0
   },
   {
@@ -552,6 +729,7 @@
    "score": 0.2411,
    "from_hand_set": 0.1245,
    "hand_set": 0.0472,
+   "signed": 0.3665,
    "baseline": 0.0
   },
   {
@@ -561,6 +739,7 @@
    "score": 0.6939,
    "from_hand_set": 0.9759,
    "hand_set": 0.9955,
+   "signed": 0.6653,
    "baseline": 9.0
   },
   {
@@ -570,6 +749,7 @@
    "score": 0.2987,
    "from_hand_set": 0.1758,
    "hand_set": 0.0691,
+   "signed": 0.401,
    "baseline": 0.0
   },
   {
@@ -579,6 +759,7 @@
    "score": 0.2781,
    "from_hand_set": 0.1613,
    "hand_set": 0.0691,
+   "signed": 0.3932,
    "baseline": 0.0
   },
   {
@@ -588,6 +769,7 @@
    "score": 0.8057,
    "from_hand_set": 0.9972,
    "hand_set": 0.9951,
+   "signed": 0.7168,
    "baseline": 1.0
   },
   {
@@ -597,6 +779,7 @@
    "score": 0.2661,
    "from_hand_set": 0.1388,
    "hand_set": 0.0474,
+   "signed": 0.3769,
    "baseline": 1.0
   },
   {
@@ -606,6 +789,7 @@
    "score": 0.5741,
    "from_hand_set": 0.496,
    "hand_set": 0.2689,
+   "signed": 0.4994,
    "baseline": 4.0
   },
   {
@@ -615,6 +799,7 @@
    "score": 0.6666,
    "from_hand_set": 0.9668,
    "hand_set": 0.9778,
+   "signed": 0.6127,
    "baseline": 0.0
   },
   {
@@ -624,6 +809,7 @@
    "score": 0.2646,
    "from_hand_set": 0.1552,
    "hand_set": 0.0474,
+   "signed": 0.3923,
    "baseline": 1.0
   },
   {
@@ -633,6 +819,7 @@
    "score": 0.7278,
    "from_hand_set": 0.9586,
    "hand_set": 0.9778,
+   "signed": 0.644,
    "baseline": 0.0
   },
   {
@@ -642,6 +829,7 @@
    "score": 0.4117,
    "from_hand_set": 0.3238,
    "hand_set": 0.1419,
+   "signed": 0.4354,
    "baseline": 0.0
   },
   {
@@ -651,6 +839,7 @@
    "score": 0.2986,
    "from_hand_set": 0.2134,
    "hand_set": 0.0998,
+   "signed": 0.3849,
    "baseline": 0.0
   },
   {
@@ -660,6 +849,7 @@
    "score": 0.4556,
    "from_hand_set": 0.4725,
    "hand_set": 0.2689,
+   "signed": 0.4714,
    "baseline": 0.0
   },
   {
@@ -669,6 +859,7 @@
    "score": 0.273,
    "from_hand_set": 0.1494,
    "hand_set": 0.0474,
+   "signed": 0.4009,
    "baseline": 0.0
   },
   {
@@ -678,6 +869,7 @@
    "score": 0.6193,
    "from_hand_set": 0.5179,
    "hand_set": 0.295,
+   "signed": 0.4927,
    "baseline": 0.0
   },
   {
@@ -687,6 +879,7 @@
    "score": 0.2712,
    "from_hand_set": 0.1342,
    "hand_set": 0.0474,
+   "signed": 0.3837,
    "baseline": 0.0
   },
   {
@@ -696,6 +889,7 @@
    "score": 0.8171,
    "from_hand_set": 0.9426,
    "hand_set": 0.9658,
+   "signed": 0.8053,
    "baseline": 0.0
   },
   {
@@ -705,6 +899,7 @@
    "score": 0.8259,
    "from_hand_set": 0.9905,
    "hand_set": 0.9867,
+   "signed": 0.8492,
    "baseline": 0.0
   },
   {
@@ -714,6 +909,7 @@
    "score": 0.2671,
    "from_hand_set": 0.1447,
    "hand_set": 0.0474,
+   "signed": 0.3945,
    "baseline": 0.0
   },
   {
@@ -723,6 +919,7 @@
    "score": 0.2615,
    "from_hand_set": 0.1271,
    "hand_set": 0.0474,
+   "signed": 0.3712,
    "baseline": 0.0
   },
   {
@@ -732,6 +929,7 @@
    "score": 0.4965,
    "from_hand_set": 0.0991,
    "hand_set": 0.0266,
+   "signed": 0.3739,
    "baseline": 0.0
   },
   {
@@ -741,6 +939,7 @@
    "score": 0.4757,
    "from_hand_set": 0.1449,
    "hand_set": 0.0266,
+   "signed": 0.3864,
    "baseline": 0.0
   },
   {
@@ -750,6 +949,7 @@
    "score": 0.5508,
    "from_hand_set": 0.137,
    "hand_set": 0.0266,
+   "signed": 0.3757,
    "baseline": 0.0
   },
   {
@@ -759,6 +959,7 @@
    "score": 0.6342,
    "from_hand_set": 0.507,
    "hand_set": 0.2497,
+   "signed": 0.4624,
    "baseline": 1.0
   },
   {
@@ -768,6 +969,7 @@
    "score": 0.3287,
    "from_hand_set": 0.2541,
    "hand_set": 0.0998,
+   "signed": 0.3908,
    "baseline": 0.0
   },
   {
@@ -777,6 +979,7 @@
    "score": 0.3307,
    "from_hand_set": 0.1978,
    "hand_set": 0.0691,
+   "signed": 0.4193,
    "baseline": 1.0
   },
   {
@@ -786,6 +989,7 @@
    "score": 0.4408,
    "from_hand_set": 0.3594,
    "hand_set": 0.1728,
+   "signed": 0.4344,
    "baseline": 1.0
   },
   {
@@ -795,6 +999,7 @@
    "score": 0.4168,
    "from_hand_set": 0.4483,
    "hand_set": 0.2825,
+   "signed": 0.4804,
    "baseline": 0.0
   },
   {
@@ -804,6 +1009,7 @@
    "score": 0.3309,
    "from_hand_set": 0.2565,
    "hand_set": 0.0998,
+   "signed": 0.3972,
    "baseline": 0.0
   },
   {
@@ -813,6 +1019,7 @@
    "score": 0.3235,
    "from_hand_set": 0.2382,
    "hand_set": 0.0998,
+   "signed": 0.3897,
    "baseline": 2.0
   },
   {
@@ -822,6 +1029,7 @@
    "score": 0.7396,
    "from_hand_set": 0.989,
    "hand_set": 0.9864,
+   "signed": 0.6493,
    "baseline": 1.0
   },
   {
@@ -831,6 +1039,7 @@
    "score": 0.5796,
    "from_hand_set": 0.4403,
    "hand_set": 0.2376,
+   "signed": 0.498,
    "baseline": 0.0
   },
   {
@@ -840,6 +1049,7 @@
    "score": 0.3325,
    "from_hand_set": 0.1951,
    "hand_set": 0.0691,
+   "signed": 0.422,
    "baseline": 0.0
   },
   {
@@ -849,6 +1059,7 @@
    "score": 0.2479,
    "from_hand_set": 0.1369,
    "hand_set": 0.0474,
+   "signed": 0.3463,
    "baseline": 1.0
   },
   {
@@ -858,6 +1069,7 @@
    "score": 0.2555,
    "from_hand_set": 0.1437,
    "hand_set": 0.0473,
+   "signed": 0.3989,
    "baseline": 0.0
   },
   {
@@ -867,6 +1079,7 @@
    "score": 0.4283,
    "from_hand_set": 0.3345,
    "hand_set": 0.1419,
+   "signed": 0.4345,
    "baseline": 0.0
   },
   {
@@ -876,6 +1089,7 @@
    "score": 0.3669,
    "from_hand_set": 0.5614,
    "hand_set": 0.3775,
+   "signed": 0.4477,
    "baseline": 0.0
   },
   {
@@ -885,6 +1099,7 @@
    "score": 0.3299,
    "from_hand_set": 0.234,
    "hand_set": 0.0998,
+   "signed": 0.3976,
    "baseline": 1.0
   },
   {
@@ -894,6 +1109,7 @@
    "score": 0.3377,
    "from_hand_set": 0.2517,
    "hand_set": 0.0998,
+   "signed": 0.4032,
    "baseline": 0.0
   },
   {
@@ -903,6 +1119,7 @@
    "score": 0.7434,
    "from_hand_set": 0.9294,
    "hand_set": 0.9571,
+   "signed": 0.5817,
    "baseline": 0.0
   },
   {
@@ -912,6 +1129,7 @@
    "score": 0.3436,
    "from_hand_set": 0.2554,
    "hand_set": 0.0998,
+   "signed": 0.3986,
    "baseline": 0.0
   },
   {
@@ -921,6 +1139,7 @@
    "score": 0.8037,
    "from_hand_set": 0.9632,
    "hand_set": 0.9734,
+   "signed": 0.643,
    "baseline": 9.0
   },
   {
@@ -930,6 +1149,7 @@
    "score": 0.3398,
    "from_hand_set": 0.2606,
    "hand_set": 0.0998,
+   "signed": 0.4074,
    "baseline": 1.0
   },
   {
@@ -939,6 +1159,7 @@
    "score": 0.3344,
    "from_hand_set": 0.2077,
    "hand_set": 0.0858,
+   "signed": 0.4072,
    "baseline": 0.0
   },
   {
@@ -948,6 +1169,7 @@
    "score": 0.3139,
    "from_hand_set": 0.2266,
    "hand_set": 0.0998,
+   "signed": 0.3987,
    "baseline": 0.0
   },
   {
@@ -957,6 +1179,7 @@
    "score": 0.717,
    "from_hand_set": 0.8357,
    "hand_set": 0.7882,
+   "signed": 0.6261,
    "baseline": 2.0
   },
   {
@@ -966,6 +1189,7 @@
    "score": 0.3079,
    "from_hand_set": 0.2336,
    "hand_set": 0.0998,
+   "signed": 0.3772,
    "baseline": 0.0
   },
   {
@@ -975,6 +1199,7 @@
    "score": 0.4384,
    "from_hand_set": 0.3982,
    "hand_set": 0.1978,
+   "signed": 0.4519,
    "baseline": 0.0
   },
   {
@@ -984,6 +1209,7 @@
    "score": 0.2542,
    "from_hand_set": 0.1336,
    "hand_set": 0.0474,
+   "signed": 0.3951,
    "baseline": 0.0
   },
   {
@@ -993,6 +1219,7 @@
    "score": 0.5038,
    "from_hand_set": 0.4411,
    "hand_set": 0.2376,
+   "signed": 0.4601,
    "baseline": 0.0
   },
   {
@@ -1002,6 +1229,7 @@
    "score": 0.3684,
    "from_hand_set": 0.2257,
    "hand_set": 0.0858,
+   "signed": 0.4128,
    "baseline": 0.0
   },
   {
@@ -1011,6 +1239,7 @@
    "score": 0.3354,
    "from_hand_set": 0.2427,
    "hand_set": 0.0998,
+   "signed": 0.3968,
    "baseline": 0.0
   },
   {
@@ -1020,6 +1249,7 @@
    "score": 0.3508,
    "from_hand_set": 0.3729,
    "hand_set": 0.2376,
+   "signed": 0.417,
    "baseline": 0.0
   },
   {
@@ -1029,6 +1259,7 @@
    "score": 0.3338,
    "from_hand_set": 0.3518,
    "hand_set": 0.1978,
+   "signed": 0.4205,
    "baseline": 0.0
   },
   {
@@ -1038,6 +1269,7 @@
    "score": 0.4139,
    "from_hand_set": 0.2741,
    "hand_set": 0.0998,
+   "signed": 0.4486,
    "baseline": 0.0
   },
   {
@@ -1047,6 +1279,7 @@
    "score": 0.3214,
    "from_hand_set": 0.1706,
    "hand_set": 0.0691,
+   "signed": 0.4112,
    "baseline": 0.0
   },
   {
@@ -1056,6 +1289,7 @@
    "score": 0.9238,
    "from_hand_set": 0.9705,
    "hand_set": 0.9795,
+   "signed": 0.8564,
    "baseline": 3.0
   },
   {
@@ -1065,6 +1299,7 @@
    "score": 0.3044,
    "from_hand_set": 0.2202,
    "hand_set": 0.0998,
+   "signed": 0.3835,
    "baseline": 2.0
   },
   {
@@ -1074,6 +1309,7 @@
    "score": 0.4772,
    "from_hand_set": 0.5153,
    "hand_set": 0.3173,
+   "signed": 0.4683,
    "baseline": 0.0
   },
   {
@@ -1083,6 +1319,7 @@
    "score": 0.3354,
    "from_hand_set": 0.2774,
    "hand_set": 0.0998,
+   "signed": 0.4003,
    "baseline": 0.0
   },
   {
@@ -1092,6 +1329,7 @@
    "score": 0.2996,
    "from_hand_set": 0.2203,
    "hand_set": 0.0998,
+   "signed": 0.3845,
    "baseline": 0.0
   },
   {
@@ -1101,6 +1339,7 @@
    "score": 0.5158,
    "from_hand_set": 0.4973,
    "hand_set": 0.3173,
+   "signed": 0.4829,
    "baseline": 0.0
   },
   {
@@ -1110,6 +1349,7 @@
    "score": 0.3316,
    "from_hand_set": 0.2488,
    "hand_set": 0.0998,
+   "signed": 0.4054,
    "baseline": 0.0
   },
   {
@@ -1119,6 +1359,7 @@
    "score": 0.3349,
    "from_hand_set": 0.255,
    "hand_set": 0.0998,
+   "signed": 0.3874,
    "baseline": 0.0
   },
   {
@@ -1128,6 +1369,7 @@
    "score": 0.2968,
    "from_hand_set": 0.2132,
    "hand_set": 0.0998,
+   "signed": 0.3756,
    "baseline": 0.0
   },
   {
@@ -1137,6 +1379,7 @@
    "score": 0.3594,
    "from_hand_set": 0.2098,
    "hand_set": 0.0858,
+   "signed": 0.4292,
    "baseline": 0.0
   },
   {
@@ -1146,6 +1389,7 @@
    "score": 0.3731,
    "from_hand_set": 0.237,
    "hand_set": 0.0998,
+   "signed": 0.4211,
    "baseline": 1.0
   },
   {
@@ -1155,6 +1399,7 @@
    "score": 0.38,
    "from_hand_set": 0.5707,
    "hand_set": 0.3775,
+   "signed": 0.4241,
    "baseline": 2.0
   },
   {
@@ -1164,6 +1409,7 @@
    "score": 0.2501,
    "from_hand_set": 0.127,
    "hand_set": 0.0474,
+   "signed": 0.3689,
    "baseline": 0.0
   },
   {
@@ -1173,6 +1419,7 @@
    "score": 0.2732,
    "from_hand_set": 0.1328,
    "hand_set": 0.0474,
+   "signed": 0.3837,
    "baseline": 2.0
   },
   {
@@ -1182,6 +1429,7 @@
    "score": 0.2349,
    "from_hand_set": 0.1356,
    "hand_set": 0.0474,
+   "signed": 0.3631,
    "baseline": 2.0
   },
   {
@@ -1191,6 +1439,7 @@
    "score": 0.4804,
    "from_hand_set": 0.4247,
    "hand_set": 0.2376,
+   "signed": 0.4562,
    "baseline": 0.0
   },
   {
@@ -1200,6 +1449,7 @@
    "score": 0.2482,
    "from_hand_set": 0.1241,
    "hand_set": 0.0474,
+   "signed": 0.3677,
    "baseline": 0.0
   },
   {
@@ -1209,6 +1459,7 @@
    "score": 0.4902,
    "from_hand_set": 0.7772,
    "hand_set": 0.6682,
+   "signed": 0.5437,
    "baseline": 2.0
   },
   {
@@ -1218,6 +1469,7 @@
    "score": 0.2642,
    "from_hand_set": 0.1365,
    "hand_set": 0.0474,
+   "signed": 0.3527,
    "baseline": 0.0
   },
   {
@@ -1227,6 +1479,7 @@
    "score": 0.4011,
    "from_hand_set": 0.3193,
    "hand_set": 0.1419,
+   "signed": 0.4277,
    "baseline": 0.0
   },
   {
@@ -1236,6 +1489,7 @@
    "score": 0.3548,
    "from_hand_set": 0.2741,
    "hand_set": 0.0998,
+   "signed": 0.4,
    "baseline": 0.0
   },
   {
@@ -1245,6 +1499,7 @@
    "score": 0.6298,
    "from_hand_set": 0.8995,
    "hand_set": 0.9539,
+   "signed": 0.5925,
    "baseline": 5.0
   },
   {
@@ -1254,6 +1509,7 @@
    "score": 0.6991,
    "from_hand_set": 0.9225,
    "hand_set": 0.9089,
+   "signed": 0.608,
    "baseline": 1.0
   },
   {
@@ -1263,6 +1519,7 @@
    "score": 0.3089,
    "from_hand_set": 0.2237,
    "hand_set": 0.0998,
+   "signed": 0.3816,
    "baseline": 0.0
   },
   {
@@ -1272,6 +1529,7 @@
    "score": 0.4884,
    "from_hand_set": 0.4034,
    "hand_set": 0.2501,
+   "signed": 0.4985,
    "baseline": 3.0
   },
   {
@@ -1281,6 +1539,7 @@
    "score": 0.5818,
    "from_hand_set": 0.7688,
    "hand_set": 0.7377,
+   "signed": 0.5401,
    "baseline": 0.0
   },
   {
@@ -1290,6 +1549,7 @@
    "score": 0.2723,
    "from_hand_set": 0.1594,
    "hand_set": 0.0474,
+   "signed": 0.3799,
    "baseline": 1.0
   },
   {
@@ -1299,6 +1559,7 @@
    "score": 0.2797,
    "from_hand_set": 0.1431,
    "hand_set": 0.0474,
+   "signed": 0.396,
    "baseline": 1.0
   },
   {
@@ -1308,6 +1569,7 @@
    "score": 0.4249,
    "from_hand_set": 0.3283,
    "hand_set": 0.1728,
+   "signed": 0.4849,
    "baseline": 0.0
   },
   {
@@ -1317,6 +1579,7 @@
    "score": 0.3384,
    "from_hand_set": 0.262,
    "hand_set": 0.0998,
+   "signed": 0.403,
    "baseline": 0.0
   },
   {
@@ -1326,6 +1589,7 @@
    "score": 0.312,
    "from_hand_set": 0.2352,
    "hand_set": 0.0998,
+   "signed": 0.3848,
    "baseline": 0.0
   },
   {
@@ -1335,6 +1599,7 @@
    "score": 0.4478,
    "from_hand_set": 0.6199,
    "hand_set": 0.426,
+   "signed": 0.4336,
    "baseline": 0.0
   },
   {
@@ -1344,6 +1609,7 @@
    "score": 0.3408,
    "from_hand_set": 0.2669,
    "hand_set": 0.0998,
+   "signed": 0.3905,
    "baseline": 0.0
   },
   {
@@ -1353,6 +1619,7 @@
    "score": 0.4487,
    "from_hand_set": 0.6214,
    "hand_set": 0.4013,
+   "signed": 0.4619,
    "baseline": 0.0
   },
   {
@@ -1362,6 +1629,7 @@
    "score": 0.3367,
    "from_hand_set": 0.2646,
    "hand_set": 0.0998,
+   "signed": 0.3908,
    "baseline": 3.0
   },
   {
@@ -1371,6 +1639,7 @@
    "score": 0.4487,
    "from_hand_set": 0.6214,
    "hand_set": 0.4013,
+   "signed": 0.4619,
    "baseline": 0.0
   },
   {
@@ -1380,6 +1649,7 @@
    "score": 0.3356,
    "from_hand_set": 0.2387,
    "hand_set": 0.0998,
+   "signed": 0.4016,
    "baseline": 0.0
   },
   {
@@ -1389,6 +1659,7 @@
    "score": 0.3436,
    "from_hand_set": 0.2554,
    "hand_set": 0.0998,
+   "signed": 0.3986,
    "baseline": 0.0
   },
   {
@@ -1398,6 +1669,7 @@
    "score": 0.3188,
    "from_hand_set": 0.2362,
    "hand_set": 0.0998,
+   "signed": 0.3786,
    "baseline": 16.0
   },
   {
@@ -1407,6 +1679,7 @@
    "score": 0.253,
    "from_hand_set": 0.1333,
    "hand_set": 0.0474,
+   "signed": 0.367,
    "baseline": 0.0
   },
   {
@@ -1416,6 +1689,7 @@
    "score": 0.3256,
    "from_hand_set": 0.2548,
    "hand_set": 0.0998,
+   "signed": 0.3929,
    "baseline": 0.0
   },
   {
@@ -1425,6 +1699,7 @@
    "score": 0.2657,
    "from_hand_set": 0.1241,
    "hand_set": 0.0474,
+   "signed": 0.3737,
    "baseline": 0.0
   },
   {
@@ -1434,6 +1709,7 @@
    "score": 0.2246,
    "from_hand_set": 0.1169,
    "hand_set": 0.0474,
+   "signed": 0.3714,
    "baseline": 0.0
   },
   {
@@ -1443,6 +1719,7 @@
    "score": 0.3336,
    "from_hand_set": 0.2633,
    "hand_set": 0.0998,
+   "signed": 0.4017,
    "baseline": 0.0
   },
   {
@@ -1452,6 +1729,7 @@
    "score": 0.2841,
    "from_hand_set": 0.1404,
    "hand_set": 0.0474,
+   "signed": 0.3877,
    "baseline": 0.0
   },
   {
@@ -1461,6 +1739,7 @@
    "score": 0.4096,
    "from_hand_set": 0.3107,
    "hand_set": 0.1419,
+   "signed": 0.4328,
    "baseline": 0.0
   },
   {
@@ -1470,6 +1749,7 @@
    "score": 0.3895,
    "from_hand_set": 0.3242,
    "hand_set": 0.1419,
+   "signed": 0.4245,
    "baseline": 0.0
   },
   {
@@ -1479,6 +1759,7 @@
    "score": 0.2653,
    "from_hand_set": 0.1481,
    "hand_set": 0.0474,
+   "signed": 0.3843,
    "baseline": 0.0
   },
   {
@@ -1488,6 +1769,7 @@
    "score": 0.342,
    "from_hand_set": 0.2397,
    "hand_set": 0.0998,
+   "signed": 0.4051,
    "baseline": 0.0
   },
   {
@@ -1497,6 +1779,7 @@
    "score": 0.2494,
    "from_hand_set": 0.1553,
    "hand_set": 0.0474,
+   "signed": 0.3615,
    "baseline": 0.0
   },
   {
@@ -1506,6 +1789,7 @@
    "score": 0.496,
    "from_hand_set": 0.6785,
    "hand_set": 0.5334,
+   "signed": 0.497,
    "baseline": 3.0
   },
   {
@@ -1515,6 +1799,7 @@
    "score": 0.497,
    "from_hand_set": 0.5558,
    "hand_set": 0.4152,
+   "signed": 0.5358,
    "baseline": 1.0
   },
   {
@@ -1524,6 +1809,7 @@
    "score": 0.2893,
    "from_hand_set": 0.157,
    "hand_set": 0.0474,
+   "signed": 0.4086,
    "baseline": 0.0
   },
   {
@@ -1533,6 +1819,7 @@
    "score": 0.4028,
    "from_hand_set": 0.3002,
    "hand_set": 0.1419,
+   "signed": 0.4261,
    "baseline": 0.0
   },
   {
@@ -1542,6 +1829,7 @@
    "score": 0.3291,
    "from_hand_set": 0.2487,
    "hand_set": 0.0998,
+   "signed": 0.3967,
    "baseline": 0.0
   },
   {
@@ -1551,6 +1839,7 @@
    "score": 0.4326,
    "from_hand_set": 0.3519,
    "hand_set": 0.1419,
+   "signed": 0.4435,
    "baseline": 0.0
   },
   {
@@ -1560,6 +1849,7 @@
    "score": 0.3136,
    "from_hand_set": 0.2273,
    "hand_set": 0.0998,
+   "signed": 0.3877,
    "baseline": 0.0
   },
   {
@@ -1569,6 +1859,7 @@
    "score": 0.271,
    "from_hand_set": 0.1203,
    "hand_set": 0.0474,
+   "signed": 0.3722,
    "baseline": 0.0
   },
   {
@@ -1578,6 +1869,7 @@
    "score": 0.3136,
    "from_hand_set": 0.2273,
    "hand_set": 0.0998,
+   "signed": 0.3877,
    "baseline": 2.0
   },
   {
@@ -1587,6 +1879,7 @@
    "score": 0.3136,
    "from_hand_set": 0.2273,
    "hand_set": 0.0998,
+   "signed": 0.3877,
    "baseline": 0.0
   },
   {
@@ -1596,6 +1889,7 @@
    "score": 0.3734,
    "from_hand_set": 0.4607,
    "hand_set": 0.2689,
+   "signed": 0.4208,
    "baseline": 0.0
   },
   {
@@ -1605,6 +1899,7 @@
    "score": 0.3164,
    "from_hand_set": 0.2313,
    "hand_set": 0.0998,
+   "signed": 0.3964,
    "baseline": 0.0
   },
   {
@@ -1614,6 +1909,7 @@
    "score": 0.3221,
    "from_hand_set": 0.1648,
    "hand_set": 0.0691,
+   "signed": 0.4075,
    "baseline": 0.0
   },
   {
@@ -1623,6 +1919,7 @@
    "score": 0.3252,
    "from_hand_set": 0.2541,
    "hand_set": 0.0998,
+   "signed": 0.3936,
    "baseline": 0.0
   },
   {
@@ -1632,6 +1929,7 @@
    "score": 0.4303,
    "from_hand_set": 0.7409,
    "hand_set": 0.5498,
+   "signed": 0.4302,
    "baseline": 0.0
   },
   {
@@ -1641,6 +1939,7 @@
    "score": 0.4686,
    "from_hand_set": 0.7234,
    "hand_set": 0.5744,
+   "signed": 0.5137,
    "baseline": 0.0
   },
   {
@@ -1650,6 +1949,7 @@
    "score": 0.8433,
    "from_hand_set": 0.953,
    "hand_set": 0.9943,
+   "signed": 0.8217,
    "baseline": 0.0
   },
   {
@@ -1659,6 +1959,7 @@
    "score": 0.3881,
    "from_hand_set": 0.4752,
    "hand_set": 0.2689,
+   "signed": 0.4123,
    "baseline": 0.0
   },
   {
@@ -1668,6 +1969,7 @@
    "score": 0.3074,
    "from_hand_set": 0.2925,
    "hand_set": 0.1419,
+   "signed": 0.4075,
    "baseline": 0.0
   },
   {
@@ -1677,6 +1979,7 @@
    "score": 0.387,
    "from_hand_set": 0.3025,
    "hand_set": 0.1419,
+   "signed": 0.4223,
    "baseline": 0.0
   },
   {
@@ -1686,6 +1989,7 @@
    "score": 0.462,
    "from_hand_set": 0.2921,
    "hand_set": 0.1119,
+   "signed": 0.4673,
    "baseline": 1.0
   },
   {
@@ -1695,6 +1999,7 @@
    "score": 0.3655,
    "from_hand_set": 0.5505,
    "hand_set": 0.5,
+   "signed": 0.4682,
    "baseline": 4.0
   },
   {
@@ -1704,6 +2009,7 @@
    "score": 0.4294,
    "from_hand_set": 0.3572,
    "hand_set": 0.1419,
+   "signed": 0.4432,
    "baseline": 9.0
   },
   {
@@ -1713,6 +2019,7 @@
    "score": 0.4238,
    "from_hand_set": 0.3955,
    "hand_set": 0.219,
+   "signed": 0.4482,
    "baseline": 1.0
   },
   {
@@ -1722,6 +2029,7 @@
    "score": 0.4294,
    "from_hand_set": 0.3572,
    "hand_set": 0.1419,
+   "signed": 0.4432,
    "baseline": 0.0
   },
   {
@@ -1731,6 +2039,7 @@
    "score": 0.2615,
    "from_hand_set": 0.1504,
    "hand_set": 0.0474,
+   "signed": 0.3763,
    "baseline": 0.0
   },
   {
@@ -1740,6 +2049,7 @@
    "score": 0.6214,
    "from_hand_set": 0.9381,
    "hand_set": 0.9429,
+   "signed": 0.5687,
    "baseline": 0.0
   },
   {
@@ -1749,6 +2059,7 @@
    "score": 0.6742,
    "from_hand_set": 0.9284,
    "hand_set": 0.9429,
+   "signed": 0.592,
    "baseline": 0.0
   },
   {
@@ -1758,6 +2069,7 @@
    "score": 0.433,
    "from_hand_set": 0.3448,
    "hand_set": 0.1978,
+   "signed": 0.4799,
    "baseline": 1.0
   },
   {
@@ -1767,6 +2079,7 @@
    "score": 0.3416,
    "from_hand_set": 0.2565,
    "hand_set": 0.0998,
+   "signed": 0.4099,
    "baseline": 2.0
   },
   {
@@ -1776,6 +2089,7 @@
    "score": 0.2539,
    "from_hand_set": 0.1361,
    "hand_set": 0.0474,
+   "signed": 0.3809,
    "baseline": 0.0
   },
   {
@@ -1785,6 +2099,7 @@
    "score": 0.3298,
    "from_hand_set": 0.2059,
    "hand_set": 0.0691,
+   "signed": 0.4042,
    "baseline": 0.0
   },
   {
@@ -1794,6 +2109,7 @@
    "score": 0.249,
    "from_hand_set": 0.1253,
    "hand_set": 0.0474,
+   "signed": 0.3697,
    "baseline": 0.0
   },
   {
@@ -1803,6 +2119,7 @@
    "score": 0.3048,
    "from_hand_set": 0.2236,
    "hand_set": 0.0998,
+   "signed": 0.3764,
    "baseline": 0.0
   },
   {
@@ -1812,6 +2129,7 @@
    "score": 0.3323,
    "from_hand_set": 0.2404,
    "hand_set": 0.0998,
+   "signed": 0.3927,
    "baseline": 0.0
   },
   {
@@ -1821,6 +2139,7 @@
    "score": 0.3819,
    "from_hand_set": 0.2802,
    "hand_set": 0.1419,
+   "signed": 0.4549,
    "baseline": 0.0
   },
   {
@@ -1830,6 +2149,7 @@
    "score": 0.5679,
    "from_hand_set": 0.8105,
    "hand_set": 0.7236,
+   "signed": 0.5391,
    "baseline": 0.0
   },
   {
@@ -1839,6 +2159,7 @@
    "score": 0.3692,
    "from_hand_set": 0.3156,
    "hand_set": 0.1419,
+   "signed": 0.4141,
    "baseline": 0.0
   },
   {
@@ -1848,6 +2169,7 @@
    "score": 0.4266,
    "from_hand_set": 0.3573,
    "hand_set": 0.1728,
+   "signed": 0.4423,
    "baseline": 4.0
   },
   {
@@ -1857,6 +2179,7 @@
    "score": 0.4227,
    "from_hand_set": 0.3262,
    "hand_set": 0.1419,
+   "signed": 0.4426,
    "baseline": 0.0
   },
   {
@@ -1866,6 +2189,7 @@
    "score": 0.3739,
    "from_hand_set": 0.2871,
    "hand_set": 0.1419,
+   "signed": 0.4136,
    "baseline": 0.0
   },
   {
@@ -1875,6 +2199,7 @@
    "score": 0.6891,
    "from_hand_set": 0.9166,
    "hand_set": 0.8699,
+   "signed": 0.6527,
    "baseline": 2.0
   },
   {
@@ -1884,6 +2209,7 @@
    "score": 0.3468,
    "from_hand_set": 0.443,
    "hand_set": 0.2689,
+   "signed": 0.4022,
    "baseline": 6.0
   },
   {
@@ -1893,6 +2219,7 @@
    "score": 0.3944,
    "from_hand_set": 0.3045,
    "hand_set": 0.1419,
+   "signed": 0.4269,
    "baseline": 0.0
   },
   {
@@ -1902,6 +2229,7 @@
    "score": 0.3003,
    "from_hand_set": 0.2109,
    "hand_set": 0.0998,
+   "signed": 0.3907,
    "baseline": 0.0
   },
   {
@@ -1911,6 +2239,7 @@
    "score": 0.4005,
    "from_hand_set": 0.5409,
    "hand_set": 0.4013,
+   "signed": 0.4505,
    "baseline": 0.0
   },
   {
@@ -1920,6 +2249,7 @@
    "score": 0.4429,
    "from_hand_set": 0.7165,
    "hand_set": 0.5744,
+   "signed": 0.5135,
    "baseline": 0.0
   },
   {
@@ -1929,6 +2259,7 @@
    "score": 0.5926,
    "from_hand_set": 0.8936,
    "hand_set": 0.8275,
+   "signed": 0.5524,
    "baseline": 0.0
   },
   {
@@ -1938,6 +2269,7 @@
    "score": 0.3534,
    "from_hand_set": 0.2763,
    "hand_set": 0.0998,
+   "signed": 0.4165,
    "baseline": 0.0
   },
   {
@@ -1947,6 +2279,7 @@
    "score": 0.4196,
    "from_hand_set": 0.3337,
    "hand_set": 0.1419,
+   "signed": 0.4296,
    "baseline": 0.0
   },
   {
@@ -1956,6 +2289,7 @@
    "score": 0.3932,
    "from_hand_set": 0.827,
    "hand_set": 0.7236,
+   "signed": 0.4575,
    "baseline": 1.0
   },
   {
@@ -1965,6 +2299,7 @@
    "score": 0.4695,
    "from_hand_set": 0.5091,
    "hand_set": 0.3173,
+   "signed": 0.4808,
    "baseline": 4.0
   },
   {
@@ -1974,6 +2309,7 @@
    "score": 0.4536,
    "from_hand_set": 0.2874,
    "hand_set": 0.1228,
+   "signed": 0.4523,
    "baseline": 6.0
   },
   {
@@ -1983,6 +2319,7 @@
    "score": 0.3151,
    "from_hand_set": 0.25,
    "hand_set": 0.0998,
+   "signed": 0.3927,
    "baseline": 1.0
   },
   {
@@ -1992,6 +2329,7 @@
    "score": 0.3216,
    "from_hand_set": 0.1948,
    "hand_set": 0.0691,
+   "signed": 0.419,
    "baseline": 0.0
   },
   {
@@ -2001,6 +2339,7 @@
    "score": 0.3769,
    "from_hand_set": 0.2799,
    "hand_set": 0.1419,
+   "signed": 0.4594,
    "baseline": 0.0
   },
   {
@@ -2010,6 +2349,7 @@
    "score": 0.3388,
    "from_hand_set": 0.2367,
    "hand_set": 0.0998,
+   "signed": 0.3943,
    "baseline": 1.0
   },
   {
@@ -2019,6 +2359,7 @@
    "score": 0.2728,
    "from_hand_set": 0.1607,
    "hand_set": 0.0474,
+   "signed": 0.3669,
    "baseline": 0.0
   },
   {
@@ -2028,6 +2369,7 @@
    "score": 0.3275,
    "from_hand_set": 0.2462,
    "hand_set": 0.0998,
+   "signed": 0.3992,
    "baseline": 0.0
   },
   {
@@ -2037,6 +2379,7 @@
    "score": 0.2483,
    "from_hand_set": 0.1375,
    "hand_set": 0.0474,
+   "signed": 0.3749,
    "baseline": 0.0
   },
   {
@@ -2046,6 +2389,7 @@
    "score": 0.2229,
    "from_hand_set": 0.1347,
    "hand_set": 0.0474,
+   "signed": 0.3806,
    "baseline": 2.0
   },
   {
@@ -2055,6 +2399,7 @@
    "score": 0.6023,
    "from_hand_set": 0.9102,
    "hand_set": 0.8584,
+   "signed": 0.535,
    "baseline": 1.0
   },
   {
@@ -2064,6 +2409,7 @@
    "score": 0.3937,
    "from_hand_set": 0.3085,
    "hand_set": 0.1419,
+   "signed": 0.4276,
    "baseline": 4.0
   },
   {
@@ -2073,6 +2419,7 @@
    "score": 0.7311,
    "from_hand_set": 0.9826,
    "hand_set": 0.996,
+   "signed": 0.6796,
    "baseline": 2.0
   },
   {
@@ -2082,6 +2429,7 @@
    "score": 0.3616,
    "from_hand_set": 0.2431,
    "hand_set": 0.0858,
+   "signed": 0.4384,
    "baseline": 2.0
   },
   {
@@ -2091,6 +2439,7 @@
    "score": 0.6122,
    "from_hand_set": 0.6078,
    "hand_set": 0.4468,
+   "signed": 0.5832,
    "baseline": 0.0
   },
   {
@@ -2100,6 +2449,7 @@
    "score": 0.2514,
    "from_hand_set": 0.1548,
    "hand_set": 0.0474,
+   "signed": 0.3717,
    "baseline": 0.0
   },
   {
@@ -2109,6 +2459,7 @@
    "score": 0.4748,
    "from_hand_set": 0.6973,
    "hand_set": 0.6534,
+   "signed": 0.535,
    "baseline": 1.0
   },
   {
@@ -2118,6 +2469,7 @@
    "score": 0.4695,
    "from_hand_set": 0.3796,
    "hand_set": 0.219,
+   "signed": 0.5005,
    "baseline": 1.0
   },
   {
@@ -2127,6 +2479,7 @@
    "score": 0.4903,
    "from_hand_set": 0.6772,
    "hand_set": 0.6292,
+   "signed": 0.5457,
    "baseline": 1.0
   },
   {
@@ -2136,6 +2489,7 @@
    "score": 0.3963,
    "from_hand_set": 0.4706,
    "hand_set": 0.31,
+   "signed": 0.4622,
    "baseline": 0.0
   },
   {
@@ -2145,6 +2499,7 @@
    "score": 0.4827,
    "from_hand_set": 0.3822,
    "hand_set": 0.219,
+   "signed": 0.5003,
    "baseline": 1.0
   },
   {
@@ -2154,6 +2509,7 @@
    "score": 0.3353,
    "from_hand_set": 0.1776,
    "hand_set": 0.0691,
+   "signed": 0.421,
    "baseline": 0.0
   },
   {
@@ -2163,6 +2519,7 @@
    "score": 0.3394,
    "from_hand_set": 0.1923,
    "hand_set": 0.0691,
+   "signed": 0.4133,
    "baseline": 0.0
   },
   {
@@ -2172,6 +2529,7 @@
    "score": 0.4926,
    "from_hand_set": 0.4023,
    "hand_set": 0.219,
+   "signed": 0.5052,
    "baseline": 1.0
   },
   {
@@ -2181,6 +2539,7 @@
    "score": 0.2681,
    "from_hand_set": 0.3851,
    "hand_set": 0.31,
+   "signed": 0.4344,
    "baseline": 0.0
   },
   {
@@ -2190,6 +2549,7 @@
    "score": 0.2441,
    "from_hand_set": 0.1304,
    "hand_set": 0.0474,
+   "signed": 0.3526,
    "baseline": 0.0
   },
   {
@@ -2199,6 +2559,7 @@
    "score": 0.2817,
    "from_hand_set": 0.1623,
    "hand_set": 0.0691,
+   "signed": 0.408,
    "baseline": 0.0
   },
   {
@@ -2208,6 +2569,7 @@
    "score": 0.5591,
    "from_hand_set": 0.7206,
    "hand_set": 0.5815,
+   "signed": 0.5009,
    "baseline": 1.0
   },
   {
@@ -2217,6 +2579,7 @@
    "score": 0.4149,
    "from_hand_set": 0.322,
    "hand_set": 0.1419,
+   "signed": 0.4304,
    "baseline": 0.0
   },
   {
@@ -2226,6 +2589,7 @@
    "score": 0.3426,
    "from_hand_set": 0.277,
    "hand_set": 0.0998,
+   "signed": 0.3929,
    "baseline": 0.0
   },
   {
@@ -2235,6 +2599,7 @@
    "score": 0.6042,
    "from_hand_set": 0.8522,
    "hand_set": 0.7503,
+   "signed": 0.5245,
    "baseline": 2.0
   },
   {
@@ -2244,6 +2609,7 @@
    "score": 0.384,
    "from_hand_set": 0.2982,
    "hand_set": 0.1419,
+   "signed": 0.4207,
    "baseline": 0.0
   },
   {
@@ -2253,6 +2619,7 @@
    "score": 0.4559,
    "from_hand_set": 0.3788,
    "hand_set": 0.1728,
+   "signed": 0.4463,
    "baseline": 0.0
   },
   {
@@ -2262,6 +2629,7 @@
    "score": 0.3091,
    "from_hand_set": 0.1772,
    "hand_set": 0.0691,
+   "signed": 0.4053,
    "baseline": 0.0
   },
   {
@@ -2271,6 +2639,7 @@
    "score": 0.4737,
    "from_hand_set": 0.3659,
    "hand_set": 0.1728,
+   "signed": 0.452,
    "baseline": 0.0
   },
   {
@@ -2280,6 +2649,7 @@
    "score": 0.3704,
    "from_hand_set": 0.3025,
    "hand_set": 0.1419,
+   "signed": 0.4204,
    "baseline": 0.0
   },
   {
@@ -2289,6 +2659,7 @@
    "score": 0.3815,
    "from_hand_set": 0.2186,
    "hand_set": 0.0858,
+   "signed": 0.434,
    "baseline": 2.0
   },
   {
@@ -2298,6 +2669,7 @@
    "score": 0.4419,
    "from_hand_set": 0.5328,
    "hand_set": 0.3373,
+   "signed": 0.4672,
    "baseline": 1.0
   },
   {
@@ -2307,6 +2679,7 @@
    "score": 0.3901,
    "from_hand_set": 0.3182,
    "hand_set": 0.1419,
+   "signed": 0.4242,
    "baseline": 2.0
   },
   {
@@ -2316,6 +2689,7 @@
    "score": 0.3453,
    "from_hand_set": 0.2609,
    "hand_set": 0.0998,
+   "signed": 0.4028,
    "baseline": 0.0
   },
   {
@@ -2325,6 +2699,7 @@
    "score": 0.4025,
    "from_hand_set": 0.3194,
    "hand_set": 0.1419,
+   "signed": 0.4289,
    "baseline": 0.0
   },
   {
@@ -2334,6 +2709,7 @@
    "score": 0.7444,
    "from_hand_set": 0.9793,
    "hand_set": 0.9845,
+   "signed": 0.6682,
    "baseline": 1.0
   },
   {
@@ -2343,6 +2719,7 @@
    "score": 0.4673,
    "from_hand_set": 0.3796,
    "hand_set": 0.1728,
+   "signed": 0.4513,
    "baseline": 0.0
   },
   {
@@ -2352,6 +2729,7 @@
    "score": 0.2515,
    "from_hand_set": 0.139,
    "hand_set": 0.0474,
+   "signed": 0.3596,
    "baseline": 0.0
   },
   {
@@ -2361,6 +2739,7 @@
    "score": 0.2819,
    "from_hand_set": 0.1385,
    "hand_set": 0.0474,
+   "signed": 0.3748,
    "baseline": 0.0
   },
   {
@@ -2370,6 +2749,7 @@
    "score": 0.389,
    "from_hand_set": 0.3023,
    "hand_set": 0.1419,
+   "signed": 0.4244,
    "baseline": 1.0
   },
   {
@@ -2379,6 +2759,7 @@
    "score": 0.3161,
    "from_hand_set": 0.2318,
    "hand_set": 0.0998,
+   "signed": 0.395,
    "baseline": 0.0
   },
   {
@@ -2388,6 +2769,7 @@
    "score": 0.3129,
    "from_hand_set": 0.1791,
    "hand_set": 0.068,
+   "signed": 0.4031,
    "baseline": 0.0
   },
   {
@@ -2397,6 +2779,7 @@
    "score": 0.3815,
    "from_hand_set": 0.2977,
    "hand_set": 0.1419,
+   "signed": 0.4175,
    "baseline": 15.0
   },
   {
@@ -2406,6 +2789,7 @@
    "score": 0.2828,
    "from_hand_set": 0.1164,
    "hand_set": 0.0474,
+   "signed": 0.3865,
    "baseline": 0.0
   },
   {
@@ -2415,6 +2799,7 @@
    "score": 0.5176,
    "from_hand_set": 0.3316,
    "hand_set": 0.1545,
+   "signed": 0.4371,
    "baseline": 0.0
   },
   {
@@ -2424,6 +2809,7 @@
    "score": 0.5533,
    "from_hand_set": 0.6004,
    "hand_set": 0.426,
+   "signed": 0.5268,
    "baseline": 3.0
   },
   {
@@ -2433,6 +2819,7 @@
    "score": 0.4053,
    "from_hand_set": 0.305,
    "hand_set": 0.1419,
+   "signed": 0.4194,
    "baseline": 4.0
   },
   {
@@ -2442,6 +2829,7 @@
    "score": 0.4183,
    "from_hand_set": 0.3434,
    "hand_set": 0.1419,
+   "signed": 0.4359,
    "baseline": 0.0
   },
   {
@@ -2451,6 +2839,7 @@
    "score": 0.4343,
    "from_hand_set": 0.3605,
    "hand_set": 0.1419,
+   "signed": 0.4426,
    "baseline": 4.0
   },
   {
@@ -2460,6 +2849,7 @@
    "score": 0.4975,
    "from_hand_set": 0.6443,
    "hand_set": 0.475,
+   "signed": 0.5006,
    "baseline": 2.0
   },
   {
@@ -2469,6 +2859,7 @@
    "score": 0.3538,
    "from_hand_set": 0.2839,
    "hand_set": 0.0998,
+   "signed": 0.415,
    "baseline": 0.0
   },
   {
@@ -2478,6 +2869,7 @@
    "score": 0.608,
    "from_hand_set": 0.7193,
    "hand_set": 0.5832,
+   "signed": 0.5378,
    "baseline": 3.0
   },
   {
@@ -2487,6 +2879,7 @@
    "score": 0.4798,
    "from_hand_set": 0.4013,
    "hand_set": 0.1978,
+   "signed": 0.4584,
    "baseline": 0.0
   },
   {
@@ -2496,6 +2889,7 @@
    "score": 0.3115,
    "from_hand_set": 0.226,
    "hand_set": 0.0998,
+   "signed": 0.389,
    "baseline": 1.0
   },
   {
@@ -2505,6 +2899,7 @@
    "score": 0.3841,
    "from_hand_set": 0.2916,
    "hand_set": 0.1419,
+   "signed": 0.4055,
    "baseline": 0.0
   },
   {
@@ -2514,6 +2909,7 @@
    "score": 0.561,
    "from_hand_set": 0.5803,
    "hand_set": 0.3843,
+   "signed": 0.5187,
    "baseline": 1.0
   },
   {
@@ -2523,6 +2919,7 @@
    "score": 0.4235,
    "from_hand_set": 0.7185,
    "hand_set": 0.5498,
+   "signed": 0.4215,
    "baseline": 0.0
   },
   {
@@ -2532,6 +2929,7 @@
    "score": 0.4046,
    "from_hand_set": 0.7196,
    "hand_set": 0.5498,
+   "signed": 0.4435,
    "baseline": 0.0
   },
   {
@@ -2541,6 +2939,7 @@
    "score": 0.2271,
    "from_hand_set": 0.1346,
    "hand_set": 0.0474,
+   "signed": 0.3768,
    "baseline": 0.0
   },
   {
@@ -2550,6 +2949,7 @@
    "score": 0.2996,
    "from_hand_set": 0.1411,
    "hand_set": 0.0474,
+   "signed": 0.405,
    "baseline": 0.0
   },
   {
@@ -2559,6 +2959,7 @@
    "score": 0.458,
    "from_hand_set": 0.4631,
    "hand_set": 0.2689,
+   "signed": 0.4766,
    "baseline": 1.0
   },
   {
@@ -2568,6 +2969,7 @@
    "score": 0.2721,
    "from_hand_set": 0.1443,
    "hand_set": 0.0474,
+   "signed": 0.3697,
    "baseline": 0.0
   },
   {
@@ -2577,6 +2979,7 @@
    "score": 0.8722,
    "from_hand_set": 0.9907,
    "hand_set": 0.9991,
+   "signed": 0.7246,
    "baseline": 8.0
   },
   {
@@ -2586,6 +2989,7 @@
    "score": 0.5685,
    "from_hand_set": 0.7355,
    "hand_set": 0.5582,
+   "signed": 0.5251,
    "baseline": 0.0
   },
   {
@@ -2595,6 +2999,7 @@
    "score": 0.893,
    "from_hand_set": 0.9958,
    "hand_set": 0.9991,
+   "signed": 0.7613,
    "baseline": 8.0
   },
   {
@@ -2604,6 +3009,7 @@
    "score": 0.557,
    "from_hand_set": 0.6704,
    "hand_set": 0.5582,
+   "signed": 0.5291,
    "baseline": 0.0
   },
   {
@@ -2613,6 +3019,7 @@
    "score": 0.4292,
    "from_hand_set": 0.6122,
    "hand_set": 0.5582,
+   "signed": 0.4934,
    "baseline": 0.0
   },
   {
@@ -2622,6 +3029,7 @@
    "score": 0.3344,
    "from_hand_set": 0.2562,
    "hand_set": 0.0998,
+   "signed": 0.4072,
    "baseline": 0.0
   },
   {
@@ -2631,6 +3039,7 @@
    "score": 0.3344,
    "from_hand_set": 0.2562,
    "hand_set": 0.0998,
+   "signed": 0.4072,
    "baseline": 0.0
   },
   {
@@ -2640,6 +3049,7 @@
    "score": 0.3388,
    "from_hand_set": 0.2036,
    "hand_set": 0.0691,
+   "signed": 0.4257,
    "baseline": 0.0
   },
   {
@@ -2649,6 +3059,7 @@
    "score": 0.3435,
    "from_hand_set": 0.1886,
    "hand_set": 0.0691,
+   "signed": 0.3911,
    "baseline": 0.0
   },
   {
@@ -2658,6 +3069,7 @@
    "score": 0.591,
    "from_hand_set": 0.568,
    "hand_set": 0.3459,
+   "signed": 0.516,
    "baseline": 0.0
   },
   {
@@ -2667,6 +3079,7 @@
    "score": 0.3911,
    "from_hand_set": 0.3281,
    "hand_set": 0.1419,
+   "signed": 0.43,
    "baseline": 0.0
   },
   {
@@ -2676,6 +3089,7 @@
    "score": 0.3958,
    "from_hand_set": 0.1243,
    "hand_set": 0.0356,
+   "signed": 0.3803,
    "baseline": 0.0
   },
   {
@@ -2685,6 +3099,7 @@
    "score": 0.4074,
    "from_hand_set": 0.5411,
    "hand_set": 0.3775,
+   "signed": 0.4666,
    "baseline": 3.0
   },
   {
@@ -2694,6 +3109,7 @@
    "score": 0.3348,
    "from_hand_set": 0.2538,
    "hand_set": 0.0998,
+   "signed": 0.4033,
    "baseline": 0.0
   },
   {
@@ -2703,6 +3119,7 @@
    "score": 0.3367,
    "from_hand_set": 0.2646,
    "hand_set": 0.0998,
+   "signed": 0.3908,
    "baseline": 0.0
   },
   {
@@ -2712,6 +3129,7 @@
    "score": 0.2777,
    "from_hand_set": 0.1478,
    "hand_set": 0.0474,
+   "signed": 0.3852,
    "baseline": 0.0
   },
   {
@@ -2721,6 +3139,7 @@
    "score": 0.5165,
    "from_hand_set": 0.7929,
    "hand_set": 0.6682,
+   "signed": 0.5458,
    "baseline": 0.0
   },
   {
@@ -2730,6 +3149,7 @@
    "score": 0.6088,
    "from_hand_set": 0.5101,
    "hand_set": 0.2825,
+   "signed": 0.515,
    "baseline": 6.0
   },
   {
@@ -2739,6 +3159,7 @@
    "score": 0.3383,
    "from_hand_set": 0.1888,
    "hand_set": 0.0691,
+   "signed": 0.4189,
    "baseline": 0.0
   },
   {
@@ -2748,6 +3169,7 @@
    "score": 0.513,
    "from_hand_set": 0.7248,
    "hand_set": 0.6292,
+   "signed": 0.5456,
    "baseline": 1.0
   },
   {
@@ -2757,6 +3179,7 @@
    "score": 0.3653,
    "from_hand_set": 0.1958,
    "hand_set": 0.0691,
+   "signed": 0.4165,
    "baseline": 0.0
   },
   {
@@ -2766,6 +3189,7 @@
    "score": 0.3371,
    "from_hand_set": 0.1905,
    "hand_set": 0.0691,
+   "signed": 0.4111,
    "baseline": 0.0
   },
   {
@@ -2775,6 +3199,7 @@
    "score": 0.3516,
    "from_hand_set": 0.1354,
    "hand_set": 0.0356,
+   "signed": 0.3832,
    "baseline": 0.0
   },
   {
@@ -2784,6 +3209,7 @@
    "score": 0.8623,
    "from_hand_set": 0.9887,
    "hand_set": 0.9952,
+   "signed": 0.7396,
    "baseline": 4.0
   },
   {
@@ -2793,6 +3219,7 @@
    "score": 0.3704,
    "from_hand_set": 0.3025,
    "hand_set": 0.1419,
+   "signed": 0.4204,
    "baseline": 0.0
   },
   {
@@ -2802,6 +3229,7 @@
    "score": 0.2568,
    "from_hand_set": 0.1357,
    "hand_set": 0.0474,
+   "signed": 0.3788,
    "baseline": 2.0
   },
   {
@@ -2811,6 +3239,7 @@
    "score": 0.4788,
    "from_hand_set": 0.6401,
    "hand_set": 0.5582,
+   "signed": 0.4926,
    "baseline": 0.0
   },
   {
@@ -2820,6 +3249,7 @@
    "score": 0.0678,
    "from_hand_set": 0.2855,
    "hand_set": 0.31,
+   "signed": 0.3952,
    "baseline": 0.0
   },
   {
@@ -2829,6 +3259,7 @@
    "score": 0.5604,
    "from_hand_set": 0.9698,
    "hand_set": 0.9943,
+   "signed": 0.6087,
    "baseline": 5.0
   },
   {
@@ -2838,6 +3269,7 @@
    "score": 0.3345,
    "from_hand_set": 0.9712,
    "hand_set": 0.9508,
+   "signed": 0.4348,
    "baseline": 1.0
   },
   {
@@ -2847,6 +3279,7 @@
    "score": 0.8681,
    "from_hand_set": 0.998,
    "hand_set": 0.9972,
+   "signed": 0.799,
    "baseline": 2.0
   },
   {
@@ -2856,6 +3289,7 @@
    "score": 0.4538,
    "from_hand_set": 0.6596,
    "hand_set": 0.8581,
+   "signed": 0.5211,
    "baseline": 0.0
   },
   {
@@ -2865,6 +3299,7 @@
    "score": 0.3567,
    "from_hand_set": 0.4699,
    "hand_set": 0.5987,
+   "signed": 0.4738,
    "baseline": 0.0
   },
   {
@@ -2874,6 +3309,7 @@
    "score": 0.3567,
    "from_hand_set": 0.4699,
    "hand_set": 0.5987,
+   "signed": 0.4738,
    "baseline": 0.0
   },
   {
@@ -2883,6 +3319,7 @@
    "score": 0.3341,
    "from_hand_set": 0.31,
    "hand_set": 0.1728,
+   "signed": 0.4058,
    "baseline": 0.0
   },
   {
@@ -2892,6 +3329,7 @@
    "score": 0.3214,
    "from_hand_set": 0.2738,
    "hand_set": 0.1419,
+   "signed": 0.3966,
    "baseline": 0.0
   },
   {
@@ -2901,6 +3339,7 @@
    "score": 0.3161,
    "from_hand_set": 0.5332,
    "hand_set": 0.3373,
+   "signed": 0.3804,
    "baseline": 1.0
   },
   {
@@ -2910,6 +3349,7 @@
    "score": 0.3901,
    "from_hand_set": 0.5935,
    "hand_set": 0.426,
+   "signed": 0.4519,
    "baseline": 3.0
   },
   {
@@ -2919,6 +3359,7 @@
    "score": 0.3164,
    "from_hand_set": 0.5166,
    "hand_set": 0.4095,
+   "signed": 0.4406,
    "baseline": 4.0
   },
   {
@@ -2928,6 +3369,7 @@
    "score": 0.2925,
    "from_hand_set": 0.2112,
    "hand_set": 0.0998,
+   "signed": 0.3781,
    "baseline": 0.0
   },
   {
@@ -2937,6 +3379,7 @@
    "score": 0.379,
    "from_hand_set": 0.3299,
    "hand_set": 0.1728,
+   "signed": 0.4294,
    "baseline": 2.0
   },
   {
@@ -2946,6 +3389,7 @@
    "score": 0.5534,
    "from_hand_set": 0.8599,
    "hand_set": 0.8275,
+   "signed": 0.5514,
    "baseline": 9.0
   },
   {
@@ -2955,6 +3399,7 @@
    "score": 0.2552,
    "from_hand_set": 0.3495,
    "hand_set": 0.2376,
+   "signed": 0.3972,
    "baseline": 1.0
   },
   {
@@ -2964,6 +3409,7 @@
    "score": 0.2934,
    "from_hand_set": 0.2124,
    "hand_set": 0.0998,
+   "signed": 0.3804,
    "baseline": 0.0
   },
   {
@@ -2973,6 +3419,7 @@
    "score": 0.2919,
    "from_hand_set": 0.182,
    "hand_set": 0.0858,
+   "signed": 0.4101,
    "baseline": 0.0
   },
   {
@@ -2982,6 +3429,7 @@
    "score": 0.7768,
    "from_hand_set": 0.9963,
    "hand_set": 0.9939,
+   "signed": 0.786,
    "baseline": 16.0
   },
   {
@@ -2991,6 +3439,7 @@
    "score": 0.6495,
    "from_hand_set": 0.9647,
    "hand_set": 0.9527,
+   "signed": 0.5884,
    "baseline": 6.0
   },
   {
@@ -3000,6 +3449,7 @@
    "score": 0.3135,
    "from_hand_set": 0.2382,
    "hand_set": 0.0998,
+   "signed": 0.3935,
    "baseline": 0.0
   }
  ],

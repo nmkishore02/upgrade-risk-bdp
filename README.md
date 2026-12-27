@@ -42,7 +42,7 @@ On Linux, WSL or macOS, run `bash setup.sh` once and `source env.sh` in each new
 A local check, no network needed:
 
 ```powershell
-python -m bdp check examples/VaultTokenV1.sol:VaultTokenV1 examples/VaultTokenV2Unsafe.sol:VaultTokenV2Unsafe --init "initialize(address,uint256)" 0x4444444444444444444444444444444444444444 1000000 --holder 0x4444444444444444444444444444444444444444
+python -m bdp check examples/VaultTokenV1.sol:VaultTokenV1 examples/VaultTokenV2Unsafe.sol:VaultTokenV2Unsafe --init "initialize(address,uint256)" 0x4444444444444444444444444444444444444444 1000000 --holder 0x4444444444444444444444444444444444444444 --only-holder
 ```
 
 A one-page report for a real upgrade in the dataset (uses public archive nodes):
@@ -77,7 +77,7 @@ Every step can be stopped and rerun; finished work is kept. No API key is needed
 - `ALCHEMY_API_KEY` (or `BDP_RPC_URL` for any other archive node) makes the fork tests much faster.
 - `ETHERSCAN_API_KEY` enables `python -m bdp collect proxies.txt`, which reads the upgrade history of chosen proxies from Etherscan.
 
-Neither path was used for the published numbers, and neither was tested against the live services here.
+Put the keys in a `.env` file (copy `.env.example`); it is never committed. Both paths were run for the published results: `python -m bdp crosscheck data/unsafe.csv data/upgrades.csv` confirms the dataset against Etherscan's upgrade histories, Etherscan supplies the transfer history for the exact supply rule, and a sample of the rule checks was repeated through Alchemy. The free Etherscan plan does not serve BNB Chain.
 
 `notebooks/evaluation.ipynb` reproduces the evaluation with pandas on a laptop or in Google Colab. A fresh sample will differ from the published one because new blocks widen the range it draws from, so keep `data/upgrades.csv` to reproduce the numbers.
 
@@ -101,7 +101,7 @@ Neither path was used for the published numbers, and neither was tested against 
 - **Verified source is required.** Many attackers deploy unverified code. That is a warning sign in itself, but it is outside what this tool can analyse.
 - Unsafe upgrades come from three chains and the safe sample from Ethereum only. On BNB Chain and Arbitrum, holders are guessed from trading pools and the owner, because the free nodes do not serve transfer history.
 - Only EIP-1967 proxies. Signature-based authorisation is not modelled, and namespaced (ERC-7201) storage is not part of the layout check.
-- "Total supply equals the sum of balances" cannot be tested exactly, since a contract does not list its holders. The rules test that known balances never exceed the total supply, and that transfers conserve tokens.
+- "Total supply equals the sum of balances" is tested exactly only where every holder can be listed: it needs an Etherscan key, and a token with at most 3,000 addresses in its history and 250 holders. Other tokens get the weaker rule that known balances never exceed the supply.
 - A rule that holds was not broken in the calls tried; it is not proven. Functions taking structs are not fuzzed.
 
 ## Documents

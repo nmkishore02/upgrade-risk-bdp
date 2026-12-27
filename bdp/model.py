@@ -121,6 +121,51 @@ def _fit_from_prior(x, y, strength):
     return float(t[0]), t[1:] / scale
 
 
+SHRINK = (1.0, 10.0, 100.0)
+
+
+def _fit_signed(x, y, shrink):
+    """Logistic regression from the data alone, told only the direction of each signal.
+
+    A timelock may only lower the score and every other signal may only raise it. No expert weight is used.
+    Returns (bias, weights) for unscaled features.
+    """
+    import numpy as np
+    from scipy.optimize import minimize
+    scale = x.std(0)
+    scale[scale == 0] = 1
+    z = x / scale
+    each = np.where(y == 1, len(y) / (2 * (y == 1).sum()), len(y) / (2 * (y == 0).sum()))
+    sign = np.where(y == 1, 1.0, -1.0)
+
+    def loss(t):
+        m = sign * (t[0] + z @ t[1:])
+        g = -each * sign / (1 + np.exp(np.clip(m, -500, 500)))
+        return (each * np.logaddexp(0, -m)).sum() + shrink / 2 * t[1:] @ t[1:], np.r_[g.sum(), z.T @ g + shrink * t[1:]]
+
+    bounds = [(None, None)] + [(None, 0) if f == "timelock_days" else (0, None) for f in FEATURES]
+    t = minimize(loss, np.zeros(len(FEATURES) + 1), jac=True, method="L-BFGS-B", bounds=bounds).x
+    return float(t[0]), t[1:] / scale
+
+
+def _choose(x, y, groups, seed, fit, options) -> float:
+    """Picks a setting by cross-validation inside the given rows only."""
+    import numpy as np
+    from sklearn.metrics import roc_auc_score
+    from sklearn.model_selection import StratifiedGroupKFold
+    k = min(5, len(set(groups[y == 1])), len(set(groups[y == 0])))
+    if k < 2:
+        return options[-1]
+    aucs = []
+    for option in options:
+        p = np.zeros(len(y))
+        for tr, te in StratifiedGroupKFold(k, shuffle=True, random_state=seed).split(x, y, groups):
+            b, w = fit(x[tr], y[tr], option)
+            p[te] = b + x[te] @ w
+        aucs.append(roc_auc_score(y, p))
+    return options[int(np.argmax(aucs))]
+
+
 def _choose_strength(x, y, groups, seed=0) -> float:
     """Picks the pull towards the starting weights by cross-validation inside the given rows only."""
     import numpy as np
@@ -199,6 +244,14 @@ def train(rows: list[dict], repeats=10) -> tuple[dict, dict]:
                 total[te] += 1 / (1 + np.exp(-(b + x[te] @ w)))
         return total / repeats, {str(s): chosen.count(s) for s in STRENGTHS}
 
+    def signed():
+        total = np.zeros(len(y))
+        for seed in range(repeats):
+            for tr, te in StratifiedGroupKFold(k, shuffle=True, random_state=seed).split(x, y, groups):
+                b, w = _fit_signed(x[tr], y[tr], _choose(x[tr], y[tr], groups[tr], seed, _fit_signed, SHRINK))
+                total[te] += 1 / (1 + np.exp(-(b + x[te] @ w)))
+        return total / repeats
+
     names, everything = list(FEATURES), list(range(len(FEATURES)))
     p = out_of_fold(everything)
     evaluate = lambda s, cut: metrics(y.tolist(), (s >= cut).tolist(), incident.tolist(), s.tolist())
@@ -218,7 +271,16 @@ def train(rows: list[dict], repeats=10) -> tuple[dict, dict]:
     report["hand_set_weights"] = evaluate(prior, 0.5)
     informed, report["strengths_chosen"] = from_prior()
     report["from_hand_set_weights"] = evaluate(informed, 0.5)
-    systems = {"model": p, "from_hand_set_weights": informed, "hand_set_weights": prior}
+    directed = signed()
+    report["signed_from_data"] = evaluate(directed, 0.5)
+    systems = {"model": p, "signed_from_data": directed, "from_hand_set_weights": informed, "hand_set_weights": prior}
+    # the document's scope is Ethereum: the same out-of-fold scores, counted on Ethereum upgrades only
+    eth = np.array([str(r.get("chain_id", "1")) == "1" for r in kept])
+    if eth.any() and len(set(y[eth])) == 2:
+        only = lambda s, cut: metrics(y[eth].tolist(), (s[eth] >= cut).tolist(), incident[eth].tolist(), s[eth].tolist())
+        report["ethereum_only"] = {n: only(s, 0.5) for n, s in systems.items()}
+        if "slither_baseline" in report:
+            report["ethereum_only"]["slither_baseline"] = only(np.array([float(r["baseline"]) for r in kept]), 1)
     if "slither_baseline" in report:
         systems["slither_baseline"] = np.array([float(r["baseline"]) for r in kept])
     for n, extra in _auc_intervals(y, groups, systems, "slither_baseline" if len(systems) > 3 else None).items():
@@ -232,7 +294,8 @@ def train(rows: list[dict], repeats=10) -> tuple[dict, dict]:
         report.setdefault("hand_set_without", {})[label] = {f: m[f] for f in ("recall", "false_alarm_rate", "roc_auc")}
     report["out_of_fold"] = [{"proxy": r["proxy"], "tx": r.get("tx", ""), "label": int(r["label"]),
                               "score": round(float(v), 4), "from_hand_set": round(float(q), 4), "hand_set": round(float(h), 4),
-                              "baseline": float(r.get("baseline") or 0)} for r, v, q, h in zip(kept, p, informed, prior)]
+                              "signed": round(float(d), 4), "baseline": float(r.get("baseline") or 0)}
+                             for r, v, q, h, d in zip(kept, p, informed, prior, directed)]
 
     pipe = _pipeline().fit(x, y)
     scaler, lr = pipe[0], pipe[1]

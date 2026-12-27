@@ -49,12 +49,15 @@ def analyse(old_spec, new_spec, args, old_name=None, new_name=None):
     else:
         init = rules.calldata(args.init[0], [_value(v) for v in args.init[1:]]) if args.init else ""
         ver = [rules.version_from_contract(c, _address(s)) for c, s in ((old, old_spec), (new, new_spec))]
-        known = []
+        known, everyone = [], args.only_holder and bool(args.holder)
         if args.proxy and holders.is_token(ver[1].abi):
             at = block or int(sample.rpc([rpc_url], "eth_blockNumber"), 16)
-            known = holders.find(int(sample.rpc([rpc_url], "eth_chainId"), 16), args.proxy, at, rpc_url)
+            chain = int(sample.rpc([rpc_url], "eth_chainId"), 16)
+            known = holders.everyone(chain, args.proxy, at, rpc_url)
+            everyone = known is not None
+            known = known or holders.find(chain, args.proxy, at, rpc_url)
         source = rules.generate(
-            *ver, holders=known, proxy=args.proxy or "", init_data=init, upgrade_data=args.upgrade_data or "",
+            *ver, holders=known, complete=everyone, proxy=args.proxy or "", init_data=init, upgrade_data=args.upgrade_data or "",
             upgrader=args.upgrader or "", holder=args.holder or "", block=block,
             initializers=[s for m in (old_map, new_map) for s, e in m.items() if e.one_time])
         results = rules.run(source, rpc_url=rpc_url, runs=args.runs)
@@ -128,13 +131,23 @@ def _versions(r: dict):
 
 
 TRAINED = "data/model.json"
+_alchemy_answers: dict[int, str] = {}
 ALCHEMY = {1: "eth-mainnet", 10: "opt-mainnet", 56: "bnb-mainnet", 137: "polygon-mainnet", 42161: "arb-mainnet"}
 
 
 def _own_node(chain=1) -> str:
     """The user's archive node: BDP_RPC_URL, or Alchemy through ALCHEMY_API_KEY. '' means none is set."""
     key = os.environ.get("ALCHEMY_API_KEY")
-    return os.environ.get("BDP_RPC_URL") or (f"https://{ALCHEMY[chain]}.g.alchemy.com/v2/{key}" if key and chain in ALCHEMY else "")
+    if os.environ.get("BDP_RPC_URL") or not key or chain not in ALCHEMY:
+        return os.environ.get("BDP_RPC_URL") or ""
+    if chain not in _alchemy_answers:             # a key only works on the networks switched on for its app
+        url = f"https://{ALCHEMY[chain]}.g.alchemy.com/v2/{key}"
+        try:
+            sample.rpc([url], "eth_chainId", tries=2)
+            _alchemy_answers[chain] = url
+        except RuntimeError:
+            _alchemy_answers[chain] = ""
+    return _alchemy_answers[chain]
 
 
 def _rpc_url(r: dict) -> str:
@@ -161,8 +174,12 @@ def _fuzz_all(old, new, r: dict, runs: int) -> list:
     """Fuzzed rules for one past upgrade, on the real chain state just before and after it."""
     block, chain = int(r["block"]), int(r["chain_id"])
     ver = [rules.version_from_contract(c, r[k]) for c, k in ((old, "old_impl"), (new, "new_impl"))]
-    known = holders.find(chain, r["proxy"], block - 1, _rpc_url(r)) if holders.is_token(ver[1].abi) else []
-    text = rules.generate(*ver, proxy=r["proxy"], block=block - 1, after_block=block, holders=known,
+    known, everyone = [], False
+    if holders.is_token(ver[1].abi):
+        known = holders.everyone(chain, r["proxy"], block, _rpc_url(r))
+        everyone = known is not None
+        known = known or holders.find(chain, r["proxy"], block - 1, _rpc_url(r))
+    text = rules.generate(*ver, proxy=r["proxy"], block=block - 1, after_block=block, holders=known, complete=everyone,
                           initializers=[s for s, e in permission_map(new).items() if e.one_time])
     own = _own_node(chain)
     nodes = [own] if own else sample.FORKS.get(chain, [sample.ARCHIVES[chain]])
@@ -305,6 +322,12 @@ def cmd_features(args):
 def cmd_train(args):
     every = _read_features(args.features, args.rules)
     rows = [r for r in every if not r["error"]]
+    names = {}
+    if Path(args.incidents).exists():
+        with open(args.incidents, newline="", encoding="utf8") as f:
+            names = {(r["proxy"], r["tx"]): (r["source"].split(":")[0], r["chain_id"]) for r in csv.DictReader(f)}
+    for r in rows:                               # the random sample is all Ethereum; incidents name their chain
+        r["chain_id"] = names.get((r["proxy"], r["tx"]), ("", "1"))[1]
     m, rep = model.train(rows)
     rep["collected"], rep["skipped_with_errors"] = len(every), len(every) - len(rows)
     rep["skipped_unsafe"] = sum(r["label"] == "1" for r in every if r["error"])
@@ -316,9 +339,7 @@ def cmd_train(args):
     (out / "evaluation.json").write_text(json.dumps(rep, indent=1), encoding="utf8")
     from . import plots
     plots.write(rep, m, out)
-    if Path(args.incidents).exists():
-        with open(args.incidents, newline="", encoding="utf8") as f:
-            names = {(r["proxy"], r["tx"]): (r["source"].split(":")[0], r["chain_id"]) for r in csv.DictReader(f)}
+    if names:
         plots.incidents(rep, names, out)
     print((out / "comparison.md").read_text(encoding="utf8"))
 
@@ -351,7 +372,46 @@ def cmd_history(args):
     print(f"{d['level']} risk, {p * 100:.0f}/100. Reports: {args.out} (.html, .md, .json)")
 
 
+def _load_env(path=".env"):
+    """Read KEY=value lines from .env, so API keys need not be typed into every terminal."""
+    if Path(path).is_file():
+        for line in Path(path).read_text(encoding="utf8").splitlines():
+            key, sep, value = line.partition("=")
+            if sep and key.strip() and not key.lstrip().startswith("#") and value.strip():
+                os.environ.setdefault(key.strip(), value.strip().strip('"\''))
+
+
+def cmd_crosscheck(args):
+    """Compare the dataset with the upgrade histories that Etherscan reports for the same proxies."""
+    api = {}
+    rows = [r for p in args.upgrades for r in csv.DictReader(open(p, newline="", encoding="utf8"))]
+    out, found = [], 0
+    for r in rows:
+        chain = int(r["chain_id"])
+        api.setdefault(chain, collect.Etherscan(os.environ["ETHERSCAN_API_KEY"], chain))
+        try:
+            history = api[chain].upgrades(r["proxy"])
+            hit = any(h["block"] == int(r["block"]) and h["impl"].lower() == r["new_impl"].lower() for h in history)
+            note = "" if hit else f"not among {len(history)} upgrades"
+        except RuntimeError as e:
+            hit, note = False, str(e)[:120]
+            if "not supported for this chain" in note:
+                hit, note = None, "this chain is not in the key's plan"
+        found += bool(hit)
+        out.append({"chain_id": chain, "proxy": r["proxy"], "block": r["block"], "new_impl": r["new_impl"],
+                    "in_etherscan_history": "" if hit is None else int(hit), "note": note})
+    with open(args.out, "w", newline="", encoding="utf8") as f:
+        w = csv.DictWriter(f, list(out[0]))
+        w.writeheader()
+        w.writerows(out)
+    asked = sum(r["in_etherscan_history"] != "" for r in out)
+    print(f"{found} of {asked} dataset upgrades are in Etherscan's upgrade history of their proxy "
+          f"({len(out) - asked} on chains the key does not cover) -> {args.out}")
+    return 0 if found == asked else 1
+
+
 def main(argv=None):
+    _load_env()
     ap = argparse.ArgumentParser(prog="bdp", description=__doc__)
     sub = ap.add_subparsers(required=True)
     c = sub.add_parser("check", help="compare two versions and write a risk report")
@@ -361,6 +421,8 @@ def main(argv=None):
     c.add_argument("--block", type=int, help="block just before the upgrade")
     c.add_argument("--init", nargs="+", metavar=("SIGNATURE", "ARG"), help="initializer for a local run")
     c.add_argument("--holder", help="an account holding tokens, enables the transfer rule")
+    c.add_argument("--only-holder", action="store_true",
+                   help="--holder is the only account with tokens, so its balance must equal the total supply")
     c.add_argument("--upgrade-data", help="calldata sent to the proxy with the upgrade")
     c.add_argument("--upgrader", help="account sending --upgrade-data")
     c.add_argument("--model", default=TRAINED if Path(TRAINED).exists() else None,
@@ -371,6 +433,10 @@ def main(argv=None):
     c.add_argument("--fail-on", type=float, help="exit 2 at or above this score (for CI)")
     c.add_argument("--out", default="report.html")
     c.set_defaults(run=cmd_check)
+    c = sub.add_parser("crosscheck", help="confirm the dataset against Etherscan (needs ETHERSCAN_API_KEY)")
+    c.add_argument("upgrades", nargs="+")
+    c.add_argument("--out", default="data/etherscan_check.csv")
+    c.set_defaults(run=cmd_crosscheck)
     c = sub.add_parser("collect", help="fetch upgrade histories (needs ETHERSCAN_API_KEY)")
     c.add_argument("proxies", help="text file with one proxy address per line")
     c.add_argument("--chain", type=int, default=1)

@@ -21,6 +21,7 @@ def _show(v):
 
 def tables(rep: dict, out: Path):
     systems = [("Framework, learned from scratch (planned)", rep["model"]),
+               ("Framework, learned from data with signal directions fixed (added later)", rep["signed_from_data"]),
                ("Framework, learned from expert weights (added later)", rep["from_hand_set_weights"]),
                ("Framework, expert weights only", rep["hand_set_weights"])]
     if "slither_baseline" in rep:
@@ -33,6 +34,15 @@ def tables(rep: dict, out: Path):
     lines = ["| System | " + " | ".join(t for _, t in COLUMNS) + " |", "|---" * (len(COLUMNS) + 1) + "|"]
     lines += [f"| {n} | " + " | ".join(_show(m[k]) for k, _ in COLUMNS) + " |" for n, m in systems]
     (out / "comparison.md").write_text("\n".join(lines) + "\n", encoding="utf8")
+    if "ethereum_only" in rep:
+        e, cols = rep["ethereum_only"], COLUMNS[:6]
+        rows = [("Framework, learned from scratch (planned)", "model"),
+                ("Framework, learned from data with signal directions fixed", "signed_from_data"),
+                ("Framework, learned from expert weights (released)", "from_hand_set_weights"),
+                ("Framework, expert weights only", "hand_set_weights"), ("Slither version difference (baseline)", "slither_baseline")]
+        lines = ["| System | " + " | ".join(t for _, t in cols) + " |", "|---" * (len(cols) + 1) + "|"]
+        lines += [f"| {n} | " + " | ".join(_show(e[k][c]) for c, _ in cols) + " |" for n, k in rows if k in e]
+        (out / "ethereum_only.md").write_text("\n".join(lines) + "\n", encoding="utf8")
     if "blind_test" in rep:
         b = rep["blind_test"]
         cols = COLUMNS[:6]

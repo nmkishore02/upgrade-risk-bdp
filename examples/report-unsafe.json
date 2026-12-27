@@ -106,6 +106,13 @@
       "verdict": "holds"
     },
     {
+      "rule": "supply_equals_balances",
+      "old": "pass",
+      "new": "pass",
+      "detail": "",
+      "verdict": "holds"
+    },
+    {
       "rule": "supply_unchanged_by_upgrade",
       "old": "pass",
       "new": "pass",

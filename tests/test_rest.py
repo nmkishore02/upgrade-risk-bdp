@@ -197,7 +197,15 @@ def test_own_node_settings(monkeypatch):
     monkeypatch.delenv("ALCHEMY_API_KEY", raising=False)
     assert cli._own_node() == ""
     monkeypatch.setenv("ALCHEMY_API_KEY", "k")
-    assert cli._own_node(56) == "https://bnb-mainnet.g.alchemy.com/v2/k" and cli._own_node(999) == ""
+    monkeypatch.setattr(cli, "_alchemy_answers", {})
+
+    def answer(urls, method, tries):
+        if "bnb" in urls[0]:
+            raise RuntimeError("network not enabled")
+        return "0x1"
+    monkeypatch.setattr(cli.sample, "rpc", answer)
+    assert cli._own_node(1) == "https://eth-mainnet.g.alchemy.com/v2/k"
+    assert cli._own_node(56) == "" and cli._own_node(999) == ""      # falls back to the public nodes
     monkeypatch.setenv("BDP_RPC_URL", "http://mine")
     assert cli._own_node(56) == "http://mine"
 
@@ -230,3 +238,27 @@ def test_rate_limited_node_hands_over_to_the_next(monkeypatch):
     monkeypatch.setattr(alone._s, "post", lambda url, **kw: Reply(url))
     with pytest.raises(RuntimeError, match="rate limited"):
         alone.request("eth_chainId")
+
+
+def test_etherscan_logs_are_paged_without_repeats():
+    from bdp.collect import Etherscan
+    events = [{"transactionHash": hex(i), "logIndex": "0x0", "blockNumber": hex(100 + i // 400)} for i in range(2300)]
+
+    class Session:
+        def get(self, url, params, timeout):
+            page = [e for e in events if int(e["blockNumber"], 16) >= int(params["fromBlock"])][:1000]
+            return type("R", (), {"json": lambda self: {"status": "1", "result": page}})()
+
+    got = list(Etherscan("k", per_second=1000, session=Session()).logs("0xa", "0xt"))
+    assert [e["transactionHash"] for e in got] == [e["transactionHash"] for e in events]
+
+
+def test_env_file_fills_missing_keys_only(tmp_path, monkeypatch):
+    (tmp_path / ".env").write_text('# note\nETHERSCAN_API_KEY="abc"\nALCHEMY_API_KEY=\nBDP_RPC_URL=http://new\n')
+    monkeypatch.delenv("ETHERSCAN_API_KEY", raising=False)
+    monkeypatch.delenv("ALCHEMY_API_KEY", raising=False)
+    monkeypatch.setenv("BDP_RPC_URL", "http://mine")
+    cli._load_env(tmp_path / ".env")
+    import os
+    assert os.environ["ETHERSCAN_API_KEY"] == "abc" and "ALCHEMY_API_KEY" not in os.environ
+    assert os.environ["BDP_RPC_URL"] == "http://mine"

@@ -22,6 +22,7 @@ DESCRIPTIONS = {
     "supply_unchanged_by_upgrade": "Total supply and the holder's balance stay the same through the upgrade",
     "initializer_cannot_run_again": "An outsider cannot run an initializer on the live proxy",
     "transfer_conserves_tokens": "A transfer (including to oneself) neither creates nor destroys tokens",
+    "supply_equals_balances": "Total supply equals the sum of all balances",
     "supply_covers_balances": "Total supply is at least the sum of all known balances",
     "outsider_cannot_break_supply": "No call sequence by an outsider pushes known balances above total supply",
     "outsider_cannot_take_ownership": "No call sequence by an outsider changes the owner",
@@ -124,7 +125,7 @@ def _writers(abi):
             and f.get("stateMutability") not in ("view", "pure")]
 
 
-def _unit_rules(sigs: set, init_calls: list[str], holder: bool, tracked=(), whole_block=False) -> str:
+def _unit_rules(sigs: set, init_calls: list[str], holder: bool, tracked=(), whole_block=False, complete=False) -> str:
     out = ["""    function test_admin_unchanged_by_upgrade() public view {
         require(_owner() == ownerBefore, "owner changed or became unreadable");
         require(vm.load(proxy, ADMIN_SLOT) == adminBefore, "proxy admin changed");
@@ -135,6 +136,10 @@ def _unit_rules(sigs: set, init_calls: list[str], holder: bool, tracked=(), whol
         require(_supply() == supplyBefore, "total supply changed");{same_holder}
     }}""")
     if tracked:
+        if complete:
+            out.append("""    function test_supply_equals_balances() public view {
+        require(_held() == _supply(), "balances do not equal total supply");
+    }""")
         out.append("""    function test_supply_covers_balances() public view {
         require(_held() <= _supply(), "balances exceed total supply");
     }""")
@@ -177,13 +182,14 @@ def _attacker_checks(sigs: set, tracked=()) -> dict[str, str]:
 
 def generate(old: Version, new: Version, *, proxy="", init_data="", upgrade_data="", upgrader="",
              holder="", block: int | None = None, after_block: int | None = None,
-             initializers=(), holders=()) -> str:
+             initializers=(), holders=(), complete=False) -> str:
     """Solidity source of the harness. `proxy` set means fork mode, otherwise local mode.
 
     With `after_block` the upgrade is not simulated: the new version is the real chain state
     at that block, which includes any initializer the upgrade transaction ran.
     Other transactions of that block may move tokens, so a single holder's balance is not compared then.
     `holders` are accounts whose balances are added up and compared with the total supply.
+    `complete` says that they are all the holders there are, so the sum must equal the supply.
     """
     sigs = {signature(f) for f in old.abi + new.abi if f.get("type") == "function"}
     names = {s.split("(")[0] for s in initializers}
@@ -205,7 +211,7 @@ def generate(old: Version, new: Version, *, proxy="", init_data="", upgrade_data
                   f'hex"{clean(init_data)}"));')
     if after_block:
         upgrade = f'            vm.createSelectFork("chain", {after_block});'
-        return _render(new, sigs, init_calls, deploy, upgrade, addr(holder), bool(holder), tracked, True)
+        return _render(new, sigs, init_calls, deploy, upgrade, addr(holder), bool(holder), tracked, True, complete and bool(tracked))
     impl = addr(new.address) if new.address else f'_create(hex"{clean(new.code)}")'
     upgrade = ("            address impl = " + impl + ";\n"
                "            vm.store(proxy, IMPL_SLOT, bytes32(uint256(uint160(impl))));")
@@ -213,17 +219,17 @@ def generate(old: Version, new: Version, *, proxy="", init_data="", upgrade_data
         upgrade += (f"\n            vm.prank({addr(upgrader)});\n"
                     f'            (bool ok, ) = proxy.call(hex"{clean(upgrade_data)}");\n'
                     '            require(ok, "upgrade call failed");')
-    return _render(new, sigs, init_calls, deploy, upgrade, addr(holder), bool(holder), tracked)
+    return _render(new, sigs, init_calls, deploy, upgrade, addr(holder), bool(holder), tracked, False, complete and bool(tracked))
 
 
-def _render(new, sigs, init_calls, deploy, upgrade, holder, has_holder, tracked=(), whole_block=False) -> str:
+def _render(new, sigs, init_calls, deploy, upgrade, holder, has_holder, tracked=(), whole_block=False, complete=False) -> str:
     checks = _attacker_checks(sigs, tracked)
     text = (Path(__file__).parent / "rules.sol.tmpl").read_text(encoding="utf8")
     return Template(text).substitute(
         interface=_interface(new.abi), impl_slot=IMPL_SLOT, holder=holder, deploy=deploy,
         upgrade=upgrade, track="".join(f"        tracked.push({to_checksum_address(a)});\n" for a in tracked)
         + ("        tracked.push(ATTACKER);" if tracked else ""),
-        unit_rules=_unit_rules(sigs, init_calls, has_holder, tracked, whole_block),
+        unit_rules=_unit_rules(sigs, init_calls, has_holder, tracked, whole_block, complete),
         quick_rules="".join(checks.values()).lstrip("\n"),
         attacker_rules="\n".join(f"    function invariant_{n}() public view {{{body}\n    }}"
                                  for n, body in checks.items()))
@@ -270,7 +276,7 @@ def _redact(text: str, secret: str) -> str:
 # says nothing about the contract and must not be counted against it.
 OWN_FAILURES = re.compile(
     r"owner changed|proxy admin changed|implementation changed|total supply (changed|increased)"
-    r"|holder balance changed|tokens created|balances no longer match supply|balances exceed total supply|\) succeeded")
+    r"|holder balance changed|tokens created|balances no longer match supply|balances exceed total supply|balances do not equal total supply|\) succeeded")
 
 
 def parse(report: dict, rpc_url="") -> list[RuleResult]:
