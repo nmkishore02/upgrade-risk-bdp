@@ -46,5 +46,4 @@ python -m pytest -q
 ## What is not done
 
 - The free Etherscan plan does not serve BNB Chain, so the 12 upgrades there were not confirmed against Etherscan and their tokens get the weaker supply rule.
-- The notebook has not been run on Google Colab itself.
 - The report and slides carry no author name. Add it before submitting.

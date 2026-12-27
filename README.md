@@ -79,7 +79,7 @@ Every step can be stopped and rerun; finished work is kept. No API key is needed
 
 Put the keys in a `.env` file (copy `.env.example`); it is never committed. Both paths were run for the published results: `python -m bdp crosscheck data/unsafe.csv data/upgrades.csv` confirms the dataset against Etherscan's upgrade histories, Etherscan supplies the transfer history for the exact supply rule, and a sample of the rule checks was repeated through Alchemy. The free Etherscan plan does not serve BNB Chain.
 
-`notebooks/evaluation.ipynb` reproduces the evaluation with pandas on a laptop or in Google Colab. A fresh sample will differ from the published one because new blocks widen the range it draws from, so keep `data/upgrades.csv` to reproduce the numbers.
+`notebooks/evaluation.ipynb` reproduces the evaluation with pandas on a laptop or in Google Colab ([open it there](https://colab.research.google.com/github/nmkishore02/upgrade-risk-bdp/blob/main/notebooks/evaluation.ipynb)); it was run on both and gives the same numbers. A fresh sample will differ from the published one because new blocks widen the range it draws from, so keep `data/upgrades.csv` to reproduce the numbers.
 
 ## Method
 
