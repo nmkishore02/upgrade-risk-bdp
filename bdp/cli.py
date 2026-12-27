@@ -141,11 +141,17 @@ def _rpc_url(r: dict) -> str:
     return _own_node(int(r["chain_id"])) or sample.ARCHIVES[int(r["chain_id"])]
 
 
+def _rpc_urls(r: dict) -> list[str]:
+    """The node for single reads, followed by the other public nodes of that chain as stand-ins."""
+    spare = [] if _own_node(int(r["chain_id"])) else sample.FORKS.get(int(r["chain_id"]), [])
+    return list(dict.fromkeys([_rpc_url(r), *spare]))
+
+
 def profile(r: dict) -> dict:
     """Everything except the fuzzed rules: needs no chain access beyond a few governance reads."""
     old, new = _versions(r)
     changes, layout = compare(permission_map(old), permission_map(new)), storage.check(old, new)
-    gov = governance.inspect_upgrade(governance.Rpc(_rpc_url(r), int(r["block"]) - 1), r["proxy"], r["tx"])
+    gov = governance.inspect_upgrade(governance.Rpc(_rpc_urls(r), int(r["block"]) - 1), r["proxy"], r["tx"])
     return model.featurize(changes, [layout], gov) | {
         "baseline": len(baseline.new_findings(old, new)), "rules_run": 0, "governance": gov.kind,
         "broken": layout.rule if layout.verdict == "broken by upgrade" else ""}
@@ -334,7 +340,7 @@ def cmd_history(args):
     else:
         results = _fuzz_all(old, new, r, args.runs)
     results = [*results, storage.check(old, new)]
-    gov = governance.inspect_upgrade(governance.Rpc(_rpc_url(r), int(r["block"]) - 1), r["proxy"], r["tx"])
+    gov = governance.inspect_upgrade(governance.Rpc(_rpc_urls(r), int(r["block"]) - 1), r["proxy"], r["tx"])
     m = model.read(args.model)
     p, parts = model.score(model.featurize(changes, results, gov), m)
     d = report.to_dict((old.name, new.name), p, parts, changes, results, gov, m, note)

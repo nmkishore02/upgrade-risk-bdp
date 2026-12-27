@@ -12,7 +12,7 @@
 | Labelled dataset | `data/` |
 | Sample one-page risk reports | `reports/`, `examples/` |
 | Notebook for a laptop or Google Colab | `notebooks/evaluation.ipynb` |
-| Tests (52) | `tests/` |
+| Tests (53) | `tests/` |
 | Public repository | https://github.com/nmkishore02/upgrade-risk-bdp |
 
 ## How to run it

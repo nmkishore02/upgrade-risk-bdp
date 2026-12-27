@@ -13,16 +13,17 @@ ZERO = "0x" + "0" * 40
 
 
 class Rpc:
-    def __init__(self, url: str, block: int | str = "latest", tries: int = 5):
+    def __init__(self, url: str | list[str], block: int | str = "latest", tries: int = 6):
+        """`url` may be several nodes: a node that is rate limited or down hands over to the next one."""
         self._tries, self._s = tries, requests.Session()      # reuse the connection
-        self._url, self._ids = url, itertools.count(1)
+        self._urls, self._ids = [url] if isinstance(url, str) else list(url), itertools.count(1)
         self.block = hex(block) if isinstance(block, int) else block
 
     def request(self, method, *params):
         """Errors never include the URL, which usually embeds an API key."""
         for attempt in range(self._tries):
             try:
-                r = self._s.post(self._url, timeout=30, json={
+                r = self._s.post(self._urls[0], timeout=30, json={
                     "jsonrpc": "2.0", "id": next(self._ids), "method": method, "params": params})
                 body = r.json()
                 limited = r.status_code == 429 or "rate limit" in str(body.get("error")).lower()
@@ -31,8 +32,11 @@ class Rpc:
                 problem = "rate limited" if limited else f"HTTP {r.status_code}"
             except (requests.RequestException, ValueError) as e:
                 problem = type(e).__name__
-            if attempt + 1 < self._tries:
+            self._urls.append(self._urls.pop(0))              # stay on a node that works, leave one that does not
+            if attempt + 1 < self._tries and len(self._urls) == 1:
                 time.sleep(1.7 ** attempt)
+            elif attempt + 1 < self._tries:
+                time.sleep(0.5 * (attempt // len(self._urls)))
         raise RuntimeError(f"RPC {method} failed: {problem}")
 
     def _state(self, method, *params) -> str:

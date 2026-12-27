@@ -208,3 +208,25 @@ def test_check_uses_the_trained_model_when_it_is_there(tmp_path, monkeypatch):
     cli.main(["check", str(EXAMPLES / "VaultTokenV1.sol:VaultTokenV1"), str(EXAMPLES / "VaultTokenV2Safe.sol:VaultTokenV2Safe"),
               "--init", "initialize(address,uint256)", EOA, "1000000", "--out", str(out)])
     assert json.loads(out.with_suffix(".json").read_text())["calibrated"] is True
+
+
+def test_rate_limited_node_hands_over_to_the_next(monkeypatch):
+    from bdp.governance import Rpc
+    asked = []
+
+    class Reply:
+        def __init__(self, url):
+            self.status_code = 429 if "busy" in url else 200
+            self._body = {"error": "rate limit"} if "busy" in url else {"result": "0x1"}
+
+        def json(self):
+            return self._body
+
+    rpc = Rpc(["http://busy", "http://free"])
+    monkeypatch.setattr(rpc._s, "post", lambda url, **kw: asked.append(url) or Reply(url))
+    assert rpc.request("eth_chainId")["result"] == "0x1" and rpc.request("eth_chainId")["result"] == "0x1"
+    assert asked == ["http://busy", "http://free", "http://free"]      # it stays on the node that answered
+    alone = Rpc("http://busy", tries=1)
+    monkeypatch.setattr(alone._s, "post", lambda url, **kw: Reply(url))
+    with pytest.raises(RuntimeError, match="rate limited"):
+        alone.request("eth_chainId")
